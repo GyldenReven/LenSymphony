@@ -47,9 +47,9 @@ public class SimpleNote implements Note {
         return value.duration(tempo);
     }
     /**
-     * Crée une nouvelle instance de SimpleNote.
-     * @param pitch
-     * @param value
+     * Create a new instance of SimpleNote.
+     * @param pitch : frequency of a note in Hertz
+     * @param value : duration of the note in milliseconds
      */
     public SimpleNote(NotePitch pitch, NoteValue value) {
         super();
