@@ -4,9 +4,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import org.junit.platform.commons.annotation.Testable;
 
+/**
+ * the SimpleNoteTest class to test the class SimpleNote
+ *
+ * @author timothee.gros
+ *
+ * @version 0.1.0
+ */
 @Testable
 class SimpleNoteTest {
 
+    /**
+     *  Tests to get the frequency of the note A4
+     */
     @Test
     void testGetFrequency_A4() {
         // Arrange : A4 = 440 Hz
@@ -21,6 +31,9 @@ class SimpleNoteTest {
         assertEquals(440.0, actualFrequency, 0.01, "La fréquence d'A4 devrait être 440 Hz.");
     }
 
+    /**
+     *  Tests to get the duration of an eighth note at 60 BPM
+     */
     @Test
     void testGetDuration_EighthNote_At60BPM() {
         // Arrange : 1/8 note at 60 BPM = (4 * 60000 / 60) * 0.125 = 500 ms
@@ -35,7 +48,10 @@ class SimpleNoteTest {
         // Assert
         assertEquals(500, duration, "Une croche à 60 BPM devrait durer 500 ms.");
     }
-
+       
+    /**
+     * Tests if the frequencies are correct for sharp and flat alterations
+     */
     @Test
     void testSharpFlatAlterations() {
         // Arrange : A4 = 440 Hz → A#4 = 466.16 Hz → B4 = 493.88 Hz
