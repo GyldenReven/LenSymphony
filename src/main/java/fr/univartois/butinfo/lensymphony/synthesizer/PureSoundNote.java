@@ -27,8 +27,9 @@ public class PureSoundNote implements NoteSynthesizer {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         int duration = note.getDuration(tempo);
-        double[] sinusSound = new double[(duration*SAMPLE_RATE)/1000];
-        for (int i=0; i<(SAMPLE_RATE*duration)/1000; i++) {
+        int sample = (duration*SAMPLE_RATE)/1000;
+        double[] sinusSound = new double[sample];
+        for (int i=0; i<sample; i++) {
             double time = i / (double) SAMPLE_RATE;
             sinusSound[i] = volume*Math.sin(2*Math.PI*note.getFrequency()*time);
         }
