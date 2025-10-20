@@ -34,7 +34,7 @@ class ConcreteNoteFactoryTest {
      */
     @BeforeEach
     void set() {
-        factory = new ConcreteNoteFactory();
+        factory = ConcreteNoteFactory.getInstance();
     }
     
     /**
