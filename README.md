@@ -72,6 +72,14 @@ interface Note {
     + {abstract} getDuration(tempo: int): int
 }
 
+class SimpleNote implements Note {
+	- pitch: NotePitch
+	- value: NoteValue
+	+ SimpleNote(pitch: NotePitch, value: NoteValue)
+	+ getFrequency(): double
+	+ getDuration(tempo: int): int
+}
+
 interface AbstractNoteFactory {
     + {abstract} createRest(value: NoteValue): Note
     + {abstract} createNote(pitch: NotePitch, value: NoteValue): Note
