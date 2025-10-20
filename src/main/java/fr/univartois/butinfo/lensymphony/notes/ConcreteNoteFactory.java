@@ -21,7 +21,7 @@ public class ConcreteNoteFactory implements AbstractNoteFactory {
     /**
      * Declaration of the unique instance of ConcreteNoteFactory
      */
-    private static final ConcreteNoteFactory instance = new ConcreteNoteFactory();
+    private static final ConcreteNoteFactory INSTANCE = new ConcreteNoteFactory();
     
     /**
      * Disables instantiation
@@ -36,7 +36,7 @@ public class ConcreteNoteFactory implements AbstractNoteFactory {
      * @return The unique instance of ConcreteNoteFactory.
      */
     public static ConcreteNoteFactory getInstance() {
-        return instance;
+        return INSTANCE;
     }
     
     /**

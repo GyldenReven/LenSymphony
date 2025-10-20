@@ -21,7 +21,7 @@ public class PureSoundNote implements NoteSynthesizer {
     /**
      * The unique instance of the class
      */
-    private static final PureSoundNote instance = new PureSoundNote();
+    private static final PureSoundNote INSTANCE = new PureSoundNote();
     
     /**
      * Constructor of the class
@@ -34,7 +34,7 @@ public class PureSoundNote implements NoteSynthesizer {
      * @return the only instance of the class
      */
     public static PureSoundNote getInstance() {
-        return instance; 
+        return INSTANCE; 
     }
     
     /*
