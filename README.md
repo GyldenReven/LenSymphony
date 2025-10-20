@@ -72,6 +72,38 @@ interface Note {
     + {abstract} getDuration(tempo: int): int
 }
 
+class Rest implements Note {
+	- value: NoteValue
+	+ Rest(value: NoteValue)
+	+ getFrequency(): double
+	+ getDuration(): int
+}
+
+class SimpleNote implements Note {
+	- pitch: NotePitch
+	- value: NoteValue
+	+ SimpleNote(pitch: NotePitch, value: NoteValue)
+	+ getFrequency(): double
+	+ getDuration(tempo: int): int
+}
+
+SimpleNote --> NoteValue
+SimpleNote --> NotePitch
+Rest --> NoteValue
+
+class ConcreteNoteFactory implements AbstractNoteFactory {
+    - {static} instance: ConcreteNoteFactory
+
+    - ConcreteNoteFactory()
+    + {static} getInstance(): ConcreteNoteFactory
+    + createRest(value: NoteValue): Note
+    + createNote(pitch: NotePitch, value: NoteValue): Note
+    + createDottedNote(note: Note): Note
+    + createFermataOn(note: Note): Note
+    + createTiedNotes(notes: Note[]): Note
+    + createTiedNotes(notes: List<Note>): Note
+}
+
 interface AbstractNoteFactory {
     + {abstract} createRest(value: NoteValue): Note
     + {abstract} createNote(pitch: NotePitch, value: NoteValue): Note
@@ -105,6 +137,16 @@ interface NoteSynthesizer {
     + {static} SAMPLE_RATE: int
     + {abstract} synthesize(note: Note, tempo: int, volume: double): double[]
 }
+
+class PureSoundNote implements NoteSynthesizer {
+    - {static} instance: PureSoundNote
+
+    - PureSoundNote()
+    + {static} getInstance(): PureSoundNote
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+PureSoundNote --> Note
 
 interface MusicSynthesizer {
     + {abstract} synthesize(): void
@@ -159,15 +201,15 @@ LenSymphony --> NoteSynthesizer : << uses >>
 |--------------------------------------------------------|-----------------------------|-----------|
 | Representation of a note's pitch (name + octave)       |                             |           |
 | Representation of a note/silence value                 |                             |           |
-| Representation of a musical note                       |                             |           |
-| Representation of a silence                            |                             |           |
+| Representation of a musical note                       |                             | Timothee  |
+| Representation of a silence                            |                             | Simon     |
 | Representation of a point on a note                    |                             |           |
 | Representation of a tie between notes                  |                             |           |
 | Representation of a staff                              |                             |           |
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
-| Creation of musical elements (notes, silences)         |                             |           |
-| Generation of the "pure" sound for a note              |                             |           |
+| Creation of musical elements (notes, silences)         | AbstractFactory + Singleton | Adam      |
+| Generation of the "pure" sound for a note              | Singleton                   | Evan      |
 | Addition of harmonics to the sound of a note           |                             |           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
@@ -186,7 +228,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 
 This project has been developed by:
 
-- Your Name Here
-- Your Name Here
-- Your Name Here
-- Your Name Here
+- Evan Lenglart
+- Adam Delettre
+- Simon Cohet
+- Timothee Gros
