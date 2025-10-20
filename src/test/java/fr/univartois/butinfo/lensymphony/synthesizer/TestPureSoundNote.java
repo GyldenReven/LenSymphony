@@ -38,7 +38,7 @@ class TestPureSoundNote {
     @Test
     void testSynthesizeLength() {
         NotePitch pitch = NotePitch.of(PitchClass.C, 1);
-        NoteSynthesizer synth = new PureSoundNote();
+        NoteSynthesizer synth = PureSoundNote.getInstance();
         Note note = new SimpleNote(pitch, NoteValue.QUARTER);
         int tempo = 120;
         double volume = 1.0;
@@ -57,7 +57,7 @@ class TestPureSoundNote {
     @Test
     void testSynthesizeVolumeMaxAmplitude() {
         NotePitch pitch = NotePitch.of(PitchClass.C, 1);
-        NoteSynthesizer synth = new PureSoundNote();
+        NoteSynthesizer synth = PureSoundNote.getInstance();
         Note note = new SimpleNote(pitch, NoteValue.QUARTER);
         int tempo = 100;
         double volume = 0.75;
@@ -75,7 +75,7 @@ class TestPureSoundNote {
     @Test
     void testFirstSampleIsZero() {
         NotePitch pitch = NotePitch.of(PitchClass.C, 1);
-        NoteSynthesizer synth = new PureSoundNote();
+        NoteSynthesizer synth = PureSoundNote.getInstance();
         Note note = new SimpleNote(pitch, NoteValue.QUARTER);
         int tempo = 90;
         double volume = 1.0;
@@ -91,7 +91,7 @@ class TestPureSoundNote {
     @Test
     void testSampleAtSpecificIndex() {
         NotePitch pitch = NotePitch.of(PitchClass.C, 1);
-        NoteSynthesizer synth = new PureSoundNote();
+        NoteSynthesizer synth = PureSoundNote.getInstance();
         Note note = new SimpleNote(pitch, NoteValue.QUARTER);
         int tempo = 60;
         double volume = 1.0;
