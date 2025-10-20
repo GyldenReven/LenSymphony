@@ -19,6 +19,16 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  */
 public class PureSoundNote implements NoteSynthesizer {
     
+    private static final PureSoundNote instance = new PureSoundNote();
+    
+    private PureSoundNote() {
+        
+    }
+    
+    public static PureSoundNote getInstance() {
+        return instance; 
+    }
+    
     /*
      * (non-Javadoc)
      *
