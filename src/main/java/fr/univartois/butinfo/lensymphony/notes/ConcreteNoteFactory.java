@@ -19,6 +19,27 @@ import java.util.List;
 public class ConcreteNoteFactory implements AbstractNoteFactory {
     
     /**
+     * Declaration of the unique instance of ConcreteNoteFactory
+     */
+    private static final ConcreteNoteFactory instance = new ConcreteNoteFactory();
+    
+    /**
+     * Disables instantiation
+     */
+    private ConcreteNoteFactory() {
+        
+    }
+    
+    /**
+     * Returns the unique instance of ConcreteNoteFactory
+     *
+     * @return The unique instance of ConcreteNoteFactory.
+     */
+    public static ConcreteNoteFactory getInstance() {
+        return instance;
+    }
+    
+    /**
      * Creates a rest with the given value.
      *
      * @param value The value of the rest.
