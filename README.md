@@ -72,6 +72,13 @@ interface Note {
     + {abstract} getDuration(tempo: int): int
 }
 
+class Rest implements Note {
+	- value: NoteValue
+	+ Rest(value: NoteValue)
+	+ getFrequency(): double
+	+ getDuration(): int
+}
+
 interface AbstractNoteFactory {
     + {abstract} createRest(value: NoteValue): Note
     + {abstract} createNote(pitch: NotePitch, value: NoteValue): Note
@@ -160,7 +167,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note's pitch (name + octave)       |                             |           |
 | Representation of a note/silence value                 |                             |           |
 | Representation of a musical note                       |                             |           |
-| Representation of a silence                            |                             |           |
+| Representation of a silence                            |                             | Simon     |
 | Representation of a point on a note                    |                             |           |
 | Representation of a tie between notes                  |                             |           |
 | Representation of a staff                              |                             |           |
