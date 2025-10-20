@@ -9,7 +9,6 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
-
 /**
  * PureSoundNote type
  *
@@ -19,12 +18,21 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  */
 public class PureSoundNote implements NoteSynthesizer {
     
+    /**
+     * The unique instance of the class
+     */
     private static final PureSoundNote instance = new PureSoundNote();
     
+    /**
+     * Constructor of the class
+     */
     private PureSoundNote() {
         
     }
     
+    /**
+     * @return the only instance of the class
+     */
     public static PureSoundNote getInstance() {
         return instance; 
     }
