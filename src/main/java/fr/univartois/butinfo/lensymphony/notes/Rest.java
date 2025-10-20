@@ -7,15 +7,28 @@
 
 package fr.univartois.butinfo.lensymphony.notes;
 
-
 /**
- * Le type Rest
+ * The Rest type represents a rest, with a duration
  *
  * @author simon.cohet
  *
  * @version 0.1.0
  */
 public class Rest implements Note {
+
+    /**
+     * The value of the Rest
+     */
+    private NoteValue value;
+
+    /**
+     * Create a new instance of rest using the value of the rest
+     * 
+     * @param value : The value of the rest
+     */
+    public Rest(NoteValue value) {
+        this.value = value;
+    }
 
     /*
      * (non-Javadoc)
@@ -24,7 +37,6 @@ public class Rest implements Note {
      */
     @Override
     public double getFrequency() {
-        // TODO Auto-generated method stub.
         return 0;
     }
 
@@ -35,9 +47,6 @@ public class Rest implements Note {
      */
     @Override
     public int getDuration(int tempo) {
-        // TODO Auto-generated method stub.
-        return 0;
+        return value.duration(tempo);
     }
-
 }
-
