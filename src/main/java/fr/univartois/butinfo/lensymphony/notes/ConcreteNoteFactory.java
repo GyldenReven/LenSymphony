@@ -27,8 +27,7 @@ public class ConcreteNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createRest(NoteValue value) {
-        Rest rest = new Rest(value);
-        return rest;
+        return new Rest(value);
     }
     
     /**
@@ -41,8 +40,7 @@ public class ConcreteNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createNote(NotePitch pitch, NoteValue value) {
-        SimpleNote note = new SimpleNote(pitch, value);
-        return note;
+        return new SimpleNote(pitch, value);
     }
     
     /**
