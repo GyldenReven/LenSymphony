@@ -7,6 +7,8 @@
 
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
+import java.util.Arrays;
+
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
@@ -43,7 +45,7 @@ public class HarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
         
         for (int i=0; i<sample; i++) {
             double time = i / (double) SAMPLE_RATE;
-            double sum = 0.0;
+            double sum = baseSyn[i];
             
             for (int j=2; j<harmonicNb; j++) {
                 sum += (Math.sin(2*Math.PI*j*note.getFrequency()*time))/Math.sqrt(j);
@@ -53,10 +55,7 @@ public class HarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
         }
         
         int minLength = Math.min(baseSyn.length, harmonicSound.length);
-        
-        for (int i=0; i<minLength; i++) {
-            baseSyn[i] += harmonicSound[i];
-        }
+        baseSyn = Arrays.copyOf(harmonicSound, minLength);
         
         return baseSyn;
     }
