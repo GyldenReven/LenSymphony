@@ -94,10 +94,18 @@ class DottedNote implements Note {
 	+ getDuration(tempo: int): int
 }
 
+class FermataNote implements Note {
+	- note: Note
+	+ FermataNote(note: Note)
+	+ getFrequency(): double
+	+ getDuration(tempo: int): int
+}
+
 SimpleNote --> NoteValue
 SimpleNote --> NotePitch
 Rest --> NoteValue
 DottedNote --> Note
+FermataNote --> Note
 
 class TiedNote implements Note {
 	- notes: List<Note>
