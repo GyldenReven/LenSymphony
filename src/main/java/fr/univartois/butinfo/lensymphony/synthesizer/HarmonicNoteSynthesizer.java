@@ -39,7 +39,6 @@ public class HarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
         double[] baseSyn = synthesizer.synthesize(note, tempo, volume);
         int duration = note.getDuration(tempo);
         int sample = (duration*SAMPLE_RATE)/1000;
-        double[] harmonicSound = new double[sample];
         
         for (int i=0; i<sample; i++) {
             double time = i / (double) SAMPLE_RATE;
@@ -49,17 +48,10 @@ public class HarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
                 sum += (Math.sin(2*Math.PI*j*note.getFrequency()*time))/Math.sqrt(j);
             }
             
-            harmonicSound[i] = (volume/harmonicNb)*sum;
+            baseSyn[i] += (volume / harmonicNb) * sum;
         }
-        
-        int minLength = Math.min(baseSyn.length, harmonicSound.length);
-        
-        for (int i=0; i<minLength; i++) {
-            baseSyn[i] += harmonicSound[i];
-        }
-        
+
         return baseSyn;
     }
 
 }
-
