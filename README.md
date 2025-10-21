@@ -142,7 +142,9 @@ enum Instruments {
     + getSynthesizer(): NoteSynthesizer
 }
 
-class Staff implements Iterable<Note> {
+Instruments --> NoteSynthesizer
+
+class Staff implements Iterable {
     - listNotes: List<Note>
     - instrument: Instruments
 
@@ -152,6 +154,9 @@ class Staff implements Iterable<Note> {
     + addNote(Note note): void
     + getInstrument(): Instruments
 }
+
+Staff --> Instruments
+Staff --> Note
 
 ' ------- '
 ' Parsing '
