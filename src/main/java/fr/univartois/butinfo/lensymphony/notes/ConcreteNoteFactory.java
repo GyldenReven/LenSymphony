@@ -67,11 +67,13 @@ public class ConcreteNoteFactory implements AbstractNoteFactory {
     /**
      * Creates a dotted note from the given existing note.
      *
-     * TODO: Make our own implementation.
+     * @param note The existing note on which to add a dot.
+     *
+     * @return The created dotted note.
      */
     @Override
     public Note createDottedNote(Note note) {
-        return null;
+        return new DottedNote(note);
     }
     
     /**
@@ -87,11 +89,19 @@ public class ConcreteNoteFactory implements AbstractNoteFactory {
     /**
      * Creates a note representing the tie of the given notes.
      *
-     * TODO: Make our own implementation.
+     * @param notes The notes to tie together.
+     *
+     * @return The created tied note.
      */
     @Override
     public Note createTiedNotes(List<Note> notes) {
-        return null;
+        TiedNote tiedNote = new TiedNote();
+        
+        for(Note note : notes) {
+            tiedNote.add(note);
+        }
+        
+        return tiedNote;
     }
 }
 
