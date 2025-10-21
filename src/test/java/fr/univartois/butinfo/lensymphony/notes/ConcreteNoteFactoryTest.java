@@ -92,6 +92,20 @@ class ConcreteNoteFactoryTest {
         assertTrue(tiedNotes instanceof TiedNote, "Created tied notes must be an instance of the class TiedNotes");  
     }
     
+    /**
+     * Testing the creation of a note with a fermata using an instance of ConcreteNoteFactory
+     */
+    @Test
+    void testCreateFermataOn() {
+        NotePitch pitch = NotePitch.of(PitchClass.A, 4);
+        NoteValue value = NoteValue.QUARTER; 
+        Note note = factory.createNote(pitch, value);
+        Note fermataNote = factory.createDottedNote(note);
+        
+        assertNotNull(fermataNote, "A created note with a fermata can't be null");
+        assertTrue(fermataNote instanceof TiedNote, "A created note with a fermata must be an instance of the class FermataNote"); 
+    }
+    
 
 }
 
