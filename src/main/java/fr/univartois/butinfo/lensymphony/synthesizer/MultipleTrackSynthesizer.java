@@ -14,13 +14,15 @@ import fr.univartois.butinfo.lensymphony.musicscore.MusicScore;
 import fr.univartois.butinfo.lensymphony.staff.Staff;
 
 /**
- * MultipleTrackSynthesizer is a group od multiples MusicSynthesizer that can be used as one
+ * MultipleTrackSynthesizer is a group od multiples MusicSynthesizer that can be used as
+ * one
  *
  * @author simon.cohet
  *
  * @version 0.1.0
  */
 public class MultipleTrackSynthesizer implements MusicSynthesizer {
+
     /**
      * The synthesizers grouped in MultipleTrackSynthesizer
      */
@@ -44,7 +46,9 @@ public class MultipleTrackSynthesizer implements MusicSynthesizer {
 
     /**
      * Create a new instance of MultipleTrackSynthesizer from a music score
+     * 
      * @param score the score to create an instance of MultipleTrackSynthesizer from
+     * 
      * @return the instance of MultipleTrackSynthesizer created
      */
     public static MultipleTrackSynthesizer createFromScore(MusicScore score) {
@@ -79,12 +83,14 @@ public class MultipleTrackSynthesizer implements MusicSynthesizer {
     public double[] getSamples() {
         int samplesMaxSize = getSamplesMaxSize();
         double[] samples = new double[samplesMaxSize];
-        for (int i = 0; i < samplesMaxSize; i++) {
-            for (MusicSynthesizer musicSynthesizer : synthesizers) {
+        for (MusicSynthesizer musicSynthesizer : synthesizers) {
+            for (int i = 0; i < samplesMaxSize; i++) {
                 if (i < musicSynthesizer.getSamples().length) {
                     samples[i] += musicSynthesizer.getSamples()[i];
                 }
             }
+        }
+        for (int i = 0; i < samplesMaxSize; i++) {
             samples[i] /= synthesizers.size();
         }
         return samples;
