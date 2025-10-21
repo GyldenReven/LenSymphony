@@ -134,6 +134,25 @@ interface AbstractNoteFactory {
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
 
+enum Instruments {
+    + {static} KAZOO
+    - {final} synthesizer: NoteSynthesizer
+
+    - Instruments(synthesizer: NoteSynthesizer)
+    + getSynthesizer(): NoteSynthesizer
+}
+
+class Staff implements Iterable<Note> {
+    - listNotes: List<Note>
+    - instrument: Instruments
+
+    + Staff(listNotes: List<Note>, instrument: Instruments)
+    + Staff(instrument: Instruments)
+    + iterator(): Iterator<Note>
+    + addNote(Note note): void
+    + getInstrument(): Instruments
+}
+
 ' ------- '
 ' Parsing '
 ' ------- '
@@ -223,7 +242,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a silence                            |                             | Simon     |
 | Representation of a point on a note                    |                             |           |
 | Representation of a tie between notes                  | Composite                   | Simon     |
-| Representation of a staff                              |                             |           |
+| Representation of a staff                              | Iterable                    | Evan      |
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
 | Creation of musical elements (notes, silences)         | AbstractFactory + Singleton | Adam      |
