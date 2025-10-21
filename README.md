@@ -298,9 +298,11 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a musical note                       |                             | Timothee  |
 | Representation of a silence                            |                             | Simon     |
 | Representation of a point on a note                    | Decorator                   | Timothee  |
+| Representation of a fermata                            | Decorator                   | Timothee  |
 | Representation of a tie between notes                  | Composite                   | Simon     |
 | Representation of a staff                              | Iterable                    | Evan      |
 | Traversal of notes/silences in a staff                 |                             |           |
+| Synthesis of a multiple staff score                    | Composite                   | Simon     |
 | Representation of a musical piece                      | Iterable                    | Adam      |
 | Creation of musical elements (notes, silences)         | AbstractFactory + Singleton | Adam      |
 | Generation of the "pure" sound for a note              | Singleton                   | Evan      |
@@ -308,6 +310,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
 | Addition of random noise to the sound of a note        |                             |           |
+| Creating a new instrument                              |                             | Adam      |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
