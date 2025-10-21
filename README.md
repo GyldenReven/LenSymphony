@@ -258,7 +258,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note/silence value                 |                             |           |
 | Representation of a musical note                       |                             | Timothee  |
 | Representation of a silence                            |                             | Simon     |
-| Representation of a point on a note                    |                             |           |
+| Representation of a point on a note                    | decorator                   | Timothee  |
 | Representation of a tie between notes                  | Composite                   | Simon     |
 | Representation of a staff                              | Iterable                    | Evan      |
 | Traversal of notes/silences in a staff                 |                             |           |
