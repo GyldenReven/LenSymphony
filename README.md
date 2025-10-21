@@ -144,7 +144,7 @@ AbstractNoteFactory --> Note : << creates >>
 
 enum Instruments {
     + {static} KAZOO
-    + {static} TROMBONNE
+    + {static} TROMBONE
     - {final} synthesizer: NoteSynthesizer
 
     - Instruments(synthesizer: NoteSynthesizer)
