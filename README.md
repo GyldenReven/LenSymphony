@@ -231,6 +231,19 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
     + getSamples(): double[]
 }
 
+class MultipleTrackSynthesizer implements MusicSynthesizer {
+    - synthesizers : List<MusicSynthesizer>
+
+    + MultipleTrackSynthesizer()
+    + {static} createFromScore(score: MusicScore): void
+    + add(MusicSynthesizer): void
+    + synthesize(): void
+    + getSamples(): double[]
+    - getSamplesMaxSize(): void
+}
+
+MultipleTrackSynthesizer --> MusicSynthesizer
+
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
 
