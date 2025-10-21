@@ -10,6 +10,8 @@ package fr.univartois.butinfo.lensymphony.notes;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.platform.commons.annotation.Testable;
@@ -60,6 +62,34 @@ class ConcreteNoteFactoryTest {
         
         assertNotNull(note, "A created simple note can't be null");
         assertTrue(note instanceof SimpleNote, "A created simple note must be an instance of the class SimpleNote");
+    }
+    
+    /**
+     * Testing the creation of a dotted note using an instance of ConcreteNoteFactory
+     */
+    @Test
+    void testCreateDottedNote() {
+        NotePitch pitch = NotePitch.of(PitchClass.A, 4);
+        NoteValue value = NoteValue.QUARTER; 
+        Note note = factory.createNote(pitch, value);
+        Note dottedNote = factory.createDottedNote(note);
+        
+        assertNotNull(dottedNote, "A created dotted note can't be null");
+        assertTrue(dottedNote instanceof DottedNote, "A created dotted note must be an instance of the class DottedNote");
+    }
+    
+    /**
+     * Testing the creation of tied notes using an instance of ConcreteNoteFactory
+     */
+    @Test
+    void testCreateTiedNotes() {
+        List<Note> notes = List.of(
+                factory.createNote(NotePitch.of(PitchClass.C, 5), NoteValue.EIGHTH),
+                factory.createNote(NotePitch.of(PitchClass.C, 5), NoteValue.EIGHTH));
+        Note tiedNotes = factory.createTiedNotes(notes);
+        
+        assertNotNull(tiedNotes, "Created tied notes note can't be null");
+        assertTrue(tiedNotes instanceof TiedNote, "Created tied notes must be an instance of the class TiedNotes");  
     }
     
 
