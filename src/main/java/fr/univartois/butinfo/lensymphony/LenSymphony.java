@@ -49,13 +49,11 @@ public final class LenSymphony {
 
     /**
      * The note factory used to create notes.
-     * TODO: You have to set it with your own implementation.
      */
     private static AbstractNoteFactory noteFactory = ConcreteNoteFactory.getInstance();
 
     /**
      * The note synthesizer used to synthesize notes.
-     * TODO: You have to set it with your own implementation.
      */
     private static NoteSynthesizer noteSynthesizer = PureSoundNote.getInstance();
 
