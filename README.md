@@ -99,6 +99,16 @@ SimpleNote --> NotePitch
 Rest --> NoteValue
 DottedNote --> Note
 
+class TiedNote implements Note {
+	- notes: List<Note>
+	+ TiedNote()
+	+ add(Note): void
+	+ getFrequency(): double
+	+ getDuration(): int
+}
+
+TiedNote --> Note
+
 class ConcreteNoteFactory implements AbstractNoteFactory {
     - {static} instance: ConcreteNoteFactory
 
@@ -212,7 +222,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a musical note                       |                             | Timothee  |
 | Representation of a silence                            |                             | Simon     |
 | Representation of a point on a note                    |                             |           |
-| Representation of a tie between notes                  |                             |           |
+| Representation of a tie between notes                  | Composite                   | Simon     |
 | Representation of a staff                              |                             |           |
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
