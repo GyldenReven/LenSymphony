@@ -94,10 +94,18 @@ class DottedNote implements Note {
 	+ getDuration(tempo: int): int
 }
 
+class FermataNote implements Note {
+	- note: Note
+	+ FermataNote(note: Note)
+	+ getFrequency(): double
+	+ getDuration(tempo: int): int
+}
+
 SimpleNote --> NoteValue
 SimpleNote --> NotePitch
 Rest --> NoteValue
 DottedNote --> Note
+FermataNote --> Note
 
 class TiedNote implements Note {
 	- notes: List<Note>
@@ -133,6 +141,43 @@ interface AbstractNoteFactory {
 
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
+
+enum Instruments {
+    + {static} KAZOO
+    - {final} synthesizer: NoteSynthesizer
+
+    - Instruments(synthesizer: NoteSynthesizer)
+    + getSynthesizer(): NoteSynthesizer
+}
+
+Instruments --> NoteSynthesizer
+
+class Staff implements Iterable {
+    - listNotes: List<Note>
+    - instrument: Instruments
+
+    + Staff(listNotes: List<Note>, instrument: Instruments)
+    + Staff(instrument: Instruments)
+    + iterator(): Iterator<Note>
+    + addNote(Note note): void
+    + getInstrument(): Instruments
+}
+
+Staff --> Instruments
+Staff --> Note
+
+class MusicScore implements Iterable {
+- staffList: List<Staff>
+- tempo: int
+
++ MusicScore(staffList: List<Staff>, tempo: int)
++ getTempo(): int
++ iterator(): Iterator<Staff>
++ addStaff(Staff staff): void
+
+}
+
+MusicScore --> Staff
 
 ' ------- '
 ' Parsing '
@@ -221,11 +266,11 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note/silence value                 |                             |           |
 | Representation of a musical note                       |                             | Timothee  |
 | Representation of a silence                            |                             | Simon     |
-| Representation of a point on a note                    |                             |           |
+| Representation of a point on a note                    | decorator                   | Timothee  |
 | Representation of a tie between notes                  | Composite                   | Simon     |
-| Representation of a staff                              |                             |           |
+| Representation of a staff                              | Iterable                    | Evan      |
 | Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
+| Representation of a musical piece                      | Iterable                    | Adam      |
 | Creation of musical elements (notes, silences)         | AbstractFactory + Singleton | Adam      |
 | Generation of the "pure" sound for a note              | Singleton                   | Evan      |
 | Addition of harmonics to the sound of a note           |                             |           |
