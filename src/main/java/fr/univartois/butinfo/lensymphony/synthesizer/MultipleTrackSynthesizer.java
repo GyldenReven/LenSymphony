@@ -42,12 +42,17 @@ public class MultipleTrackSynthesizer implements MusicSynthesizer {
         synthesizers.add(synthesizer);
     }
 
+    /**
+     * Create a new instance of MultipleTrackSynthesizer from a music score
+     * @param score the score to create an instance of MultipleTrackSynthesizer from
+     * @return the instance of MultipleTrackSynthesizer created
+     */
     public static MultipleTrackSynthesizer createFromScore(MusicScore score) {
         MultipleTrackSynthesizer multipleSynthesizer = new MultipleTrackSynthesizer();
         for (Staff staff : score) {
             NoteSynthesizer noteSynthesizer = staff.getInstrument().getSynthesizer();
             MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(score.getTempo(),
-                    score.iterator().next(), noteSynthesizer);
+                    staff, noteSynthesizer);
             multipleSynthesizer.add(musicSynthetizer);
         }
         return multipleSynthesizer;
