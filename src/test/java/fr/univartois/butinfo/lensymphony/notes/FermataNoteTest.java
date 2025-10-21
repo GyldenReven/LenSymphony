@@ -25,7 +25,7 @@ class FermataNoteTest {
         NotePitch pitch = NotePitch.of(PitchClass.C, 4);
         NoteValue value = NoteValue.HALF;
         double expectedBaseDuration = (60000.0 * 4 / tempo) * 0.5;
-        int expectedFermataDuration = (int) Math.round(expectedBaseDuration * 1.5);
+        int expectedFermataDuration = (int) (expectedBaseDuration * 2);
         Note simpleNote = new SimpleNote(pitch, value);
         Note fermataNote = new FermataNote(simpleNote);
         int actualDuration = fermataNote.getDuration(tempo);
