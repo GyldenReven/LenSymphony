@@ -93,9 +93,16 @@ public final class LenSymphony {
         
         Map<String, List<Note>> parts = handler.getParts();
         List<Staff> staffs = new ArrayList<>(); 
+        int i = 0;
         for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
             List<Note> notes = entry.getValue();
-            staffs.add(new Staff(notes, Instruments.KAZOO));
+            if(i%2 == 0) {
+                staffs.add(new Staff(notes, Instruments.TROMBONE));
+            }
+            else {
+                staffs.add(new Staff(notes, Instruments.KAZOO));
+            }
+            i++;  
         }
         
         MusicScore score = new MusicScore(staffs, handler.getTempo());

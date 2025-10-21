@@ -26,7 +26,7 @@ public enum Instruments {
     /**
      * INSTRUMENT - The second instrument using an 16 harmonics based synthesizer
      */
-    TROMBONNE(new HarmonicNoteSynthesizer(PureSoundNote.getInstance(), 16));
+    TROMBONE(new HarmonicNoteSynthesizer(PureSoundNote.getInstance(), 16));
     
     
     
