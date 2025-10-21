@@ -100,10 +100,10 @@ class ConcreteNoteFactoryTest {
         NotePitch pitch = NotePitch.of(PitchClass.A, 4);
         NoteValue value = NoteValue.QUARTER; 
         Note note = factory.createNote(pitch, value);
-        Note fermataNote = factory.createDottedNote(note);
+        Note fermataNote = factory.createFermataOn(note);
         
         assertNotNull(fermataNote, "A created note with a fermata can't be null");
-        assertTrue(fermataNote instanceof TiedNote, "A created note with a fermata must be an instance of the class FermataNote"); 
+        assertTrue(fermataNote instanceof FermataNote, "A created note with a fermata must be an instance of the class FermataNote"); 
     }
     
 
