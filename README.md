@@ -248,6 +248,23 @@ MultipleTrackSynthesizer --> MusicSynthesizer
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
 
+abstract class NoteSynthesizerDecorator implements NoteSynthesizer {
+    # synthesizer: NoteSynthesizer
+
+    + NoteSynthesizerDecorator(NoteSynthesizer synthesizer)
+    + synthesize(Note note, int tempo, double volume): double[]
+
+}
+
+NoteSynthesizerDecorator --> Note
+
+class HarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
+    - harmonicNb: int
+
+    + HarmonicNoteSynthesizer(NoteSynthesizer synthesizer, int harmonicNb)
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -287,7 +304,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a musical piece                      | Iterable                    | Adam      |
 | Creation of musical elements (notes, silences)         | AbstractFactory + Singleton | Adam      |
 | Generation of the "pure" sound for a note              | Singleton                   | Evan      |
-| Addition of harmonics to the sound of a note           |                             |           |
+| Addition of harmonics to the sound of a note           | Decorator                   | Evan      |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
 | Addition of random noise to the sound of a note        |                             |           |
