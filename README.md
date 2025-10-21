@@ -94,10 +94,18 @@ class DottedNote implements Note {
 	+ getDuration(tempo: int): int
 }
 
+class FermataNote implements Note {
+	- note: Note
+	+ FermataNote(note: Note)
+	+ getFrequency(): double
+	+ getDuration(tempo: int): int
+}
+
 SimpleNote --> NoteValue
 SimpleNote --> NotePitch
 Rest --> NoteValue
 DottedNote --> Note
+FermataNote --> Note
 
 class TiedNote implements Note {
 	- notes: List<Note>
@@ -258,7 +266,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note/silence value                 |                             |           |
 | Representation of a musical note                       |                             | Timothee  |
 | Representation of a silence                            |                             | Simon     |
-| Representation of a point on a note                    |                             |           |
+| Representation of a point on a note                    | decorator                   | Timothee  |
 | Representation of a tie between notes                  | Composite                   | Simon     |
 | Representation of a staff                              | Iterable                    | Evan      |
 | Traversal of notes/silences in a staff                 |                             |           |
