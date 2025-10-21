@@ -61,11 +61,6 @@ public final class LenSymphony {
     private static AbstractNoteFactory noteFactory = ConcreteNoteFactory.getInstance();
 
     /**
-     * The note synthesizer used to synthesize notes.
-     */
-    private static NoteSynthesizer noteSynthesizer = PureSoundNote.getInstance();
-
-    /**
      * Disables instantiation.
      */
     private LenSymphony() {
@@ -102,6 +97,7 @@ public final class LenSymphony {
             List<Note> notes = entry.getValue();
             staffs.add(new Staff(notes, Instruments.KAZOO));
         }
+        
         MusicScore score = new MusicScore(staffs, handler.getTempo());
 
         // Synthesizing and playing the music.
