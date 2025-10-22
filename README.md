@@ -145,6 +145,26 @@ AbstractNoteFactory --> Note : << creates >>
 enum Instruments {
     + {static} KAZOO
     + {static} TROMBONE
+    + {static} VIOLIN
+    + {static} GUITAR
+    + {static} PIANO
+    + {static} FLUTE
+    + {static} CLARINET
+    + {static} HARPSICHORD
+    + {static} ORGAN
+    + {static} SAXOPHONE
+    + {static} CELLO
+    + {static} MARIMBA
+    + {static} BASS_CLARINET
+    + {static} FRENCH_HORN
+    + {static} HARP
+    + {static} ENGLISH_HORN
+    + {static} TRUMPET
+    + {static} OBOE
+    + {static} PHONE
+    + {static} HANDPAN
+    + {static} NOKIA_RING
+
     - {final} synthesizer: NoteSynthesizer
 
     - Instruments(synthesizer: NoteSynthesizer)
@@ -275,10 +295,19 @@ class ComplexHarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
 }
 
 class VibratoNoteSynthesizer extends NoteSynthesizerDecorator {
-	- depth: int
+	- depth: double
+    - speed: int
 	
-	+ VibratoNoteSynthesizer(NoteSynthesizer: synthesizer, depth: int)
+	+ VibratoNoteSynthesizer(NoteSynthesizer: synthesizer, depth: double, speed: int)
 	+ synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class SoundNoteSynthesizer extends NoteSynthesizerDecorator {
+    - intensity: double
+    - random: Random
+
+    # SoundNoteSynthesizer(NoteSynthesizer synthesizer, double intensity)
+    + synthesize(Note note, int tempo, double volume): double[]
 }
 
 ' ------------ '
@@ -323,9 +352,9 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Creation of musical elements (notes, silences)         | AbstractFactory + Singleton | Adam      |
 | Generation of the "pure" sound for a note              | Singleton                   | Evan      |
 | Addition of harmonics to the sound of a note           | Decorator                   | Evan      |
-| Application of an ADSR envelope to the sound of a note |                             |           |
+| Application of an ADSR envelope to the sound of a note | Decorator                   | Adam      |
 | Application of a vibrato to the sound of a note        | Decorator                   | Timothee  |
-| Addition of random noise to the sound of a note        |                             |           |
+| Addition of random noise to the sound of a note        | Decorator                   | Evan      |
 | Creating a new instrument                              |                             | Adam      |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
