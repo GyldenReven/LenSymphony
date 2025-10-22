@@ -1,7 +1,7 @@
 /**
  * Ce fichier fait partie du projet lensymphony.
  *
- * (c) 2025 evan.lenglart
+ * (c) 2025 timothee.gros
  * Tous droits réservés.
  */
 
