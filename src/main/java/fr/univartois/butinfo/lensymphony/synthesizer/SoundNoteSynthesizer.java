@@ -23,7 +23,7 @@ public class SoundNoteSynthesizer extends NoteSynthesizerDecorator {
     /**
      * intensity - The intensity of the sound added
      */
-    private int intensity;
+    private double intensity;
     
     /**
      * random - A random number generator
@@ -36,7 +36,7 @@ public class SoundNoteSynthesizer extends NoteSynthesizerDecorator {
      * @param synthesizer - The used synthesizer
      * @param intensity - The intensity of the sound added
      */
-    SoundNoteSynthesizer(NoteSynthesizer synthesizer, int intensity) {
+    public SoundNoteSynthesizer(NoteSynthesizer synthesizer, double intensity) {
         super(synthesizer);
         this.intensity = intensity;
     }
