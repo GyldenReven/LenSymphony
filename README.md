@@ -94,10 +94,18 @@ class DottedNote implements Note {
 	+ getDuration(tempo: int): int
 }
 
+class FermataNote implements Note {
+	- note: Note
+	+ FermataNote(note: Note)
+	+ getFrequency(): double
+	+ getDuration(tempo: int): int
+}
+
 SimpleNote --> NoteValue
 SimpleNote --> NotePitch
 Rest --> NoteValue
 DottedNote --> Note
+FermataNote --> Note
 
 class TiedNote implements Note {
 	- notes: List<Note>
@@ -136,6 +144,7 @@ AbstractNoteFactory --> Note : << creates >>
 
 enum Instruments {
     + {static} KAZOO
+    + {static} TROMBONE
     - {final} synthesizer: NoteSynthesizer
 
     - Instruments(synthesizer: NoteSynthesizer)
@@ -223,8 +232,38 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
     + getSamples(): double[]
 }
 
+class MultipleTrackSynthesizer implements MusicSynthesizer {
+    - synthesizers : List<MusicSynthesizer>
+
+    + MultipleTrackSynthesizer()
+    + {static} createFromScore(score: MusicScore): void
+    + add(MusicSynthesizer): void
+    + synthesize(): void
+    + getSamples(): double[]
+    - getSamplesMaxSize(): void
+}
+
+MultipleTrackSynthesizer --> MusicSynthesizer
+
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
+
+abstract class NoteSynthesizerDecorator implements NoteSynthesizer {
+    # synthesizer: NoteSynthesizer
+
+    + NoteSynthesizerDecorator(NoteSynthesizer synthesizer)
+    + synthesize(Note note, int tempo, double volume): double[]
+
+}
+
+NoteSynthesizerDecorator --> Note
+
+class HarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
+    - harmonicNb: int
+
+    + HarmonicNoteSynthesizer(NoteSynthesizer synthesizer, int harmonicNb)
+    + synthesize(Note note, int tempo, double volume): double[]
+}
 
 ' ------------ '
 ' Main classes '
@@ -258,17 +297,20 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note/silence value                 |                             |           |
 | Representation of a musical note                       |                             | Timothee  |
 | Representation of a silence                            |                             | Simon     |
-| Representation of a point on a note                    | decorator                   | Timothee  |
+| Representation of a point on a note                    | Decorator                   | Timothee  |
+| Representation of a fermata                            | Decorator                   | Timothee  |
 | Representation of a tie between notes                  | Composite                   | Simon     |
 | Representation of a staff                              | Iterable                    | Evan      |
 | Traversal of notes/silences in a staff                 |                             |           |
+| Synthesis of a multiple staff score                    | Composite                   | Simon     |
 | Representation of a musical piece                      | Iterable                    | Adam      |
 | Creation of musical elements (notes, silences)         | AbstractFactory + Singleton | Adam      |
 | Generation of the "pure" sound for a note              | Singleton                   | Evan      |
-| Addition of harmonics to the sound of a note           |                             |           |
+| Addition of harmonics to the sound of a note           | Decorator                   | Evan      |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
 | Addition of random noise to the sound of a note        |                             |           |
+| Creating a new instrument                              |                             | Adam      |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |

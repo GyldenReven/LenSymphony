@@ -79,11 +79,13 @@ public class ConcreteNoteFactory implements AbstractNoteFactory {
     /**
      * Creates a note representing a fermata on the given note.
      *
-     * TODO: Make our own implementation.
+     * @param note The note on which to add a fermata.
+     *
+     * @return The created note with a fermata.
      */
     @Override
     public Note createFermataOn(Note note) {
-        return null;
+        return new FermataNote(note);
     }
     
     /**

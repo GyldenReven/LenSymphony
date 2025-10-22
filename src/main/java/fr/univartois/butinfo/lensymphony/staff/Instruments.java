@@ -7,6 +7,7 @@
 
 package fr.univartois.butinfo.lensymphony.staff;
 
+import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
 
@@ -19,9 +20,15 @@ import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
  */
 public enum Instruments {
     /**
-     * INSTRUMENT - The only instrument we have for now
+     * INSTRUMENT - The first instrument using the pure sound synthesizer
      */
-    KAZOO(PureSoundNote.getInstance());
+    KAZOO(PureSoundNote.getInstance()),
+    /**
+     * INSTRUMENT - The second instrument using an 16 harmonics based synthesizer
+     */
+    TROMBONE(new HarmonicNoteSynthesizer(PureSoundNote.getInstance(), 16));
+    
+    
     
     /**
      * The synthesizer of the instrument

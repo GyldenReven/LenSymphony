@@ -26,6 +26,7 @@ package fr.univartois.butinfo.lensymphony;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
@@ -34,8 +35,10 @@ import fr.univartois.butinfo.lensymphony.musicscore.MusicScore;
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.ConcreteNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.staff.Instruments;
 import fr.univartois.butinfo.lensymphony.staff.Staff;
+import fr.univartois.butinfo.lensymphony.synthesizer.MultipleTrackSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
@@ -56,11 +59,6 @@ public final class LenSymphony {
      * The note factory used to create notes.
      */
     private static AbstractNoteFactory noteFactory = ConcreteNoteFactory.getInstance();
-
-    /**
-     * The note synthesizer used to synthesize notes.
-     */
-    private static NoteSynthesizer noteSynthesizer = PureSoundNote.getInstance();
 
     /**
      * Disables instantiation.
@@ -93,12 +91,24 @@ public final class LenSymphony {
 
         // Creating a musical score from the parsed data.
         
-        List<Staff> staffs = new ArrayList<>();
-        staffs.add(new Staff(handler.getNotes(), Instruments.KAZOO));
+        Map<String, List<Note>> parts = handler.getParts();
+        List<Staff> staffs = new ArrayList<>(); 
+        int i = 0;
+        for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
+            List<Note> notes = entry.getValue();
+            if(i%2 == 0) {
+                staffs.add(new Staff(notes, Instruments.TROMBONE));
+            }
+            else {
+                staffs.add(new Staff(notes, Instruments.KAZOO));
+            }
+            i++;  
+        }
+        
         MusicScore score = new MusicScore(staffs, handler.getTempo());
 
         // Synthesizing and playing the music.
-        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(score.getTempo(), score.iterator().next(), noteSynthesizer);
+        MusicSynthesizer musicSynthetizer = MultipleTrackSynthesizer.createFromScore(score);
         musicSynthetizer.synthesize();
         musicSynthetizer.play();
     }
