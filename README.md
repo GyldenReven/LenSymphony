@@ -310,6 +310,16 @@ class SoundNoteSynthesizer extends NoteSynthesizerDecorator {
     + synthesize(Note note, int tempo, double volume): double[]
 }
 
+class AdsrNoteSynthesizer extends NoteSynthesizerDecorator {
+    - a: double
+    - d: double
+    - s: double
+    - r: double
+
+    + AdsrNoteSynthesizer(NoteSynthesizer synthesizer, double a, double d, double s, double r)
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
