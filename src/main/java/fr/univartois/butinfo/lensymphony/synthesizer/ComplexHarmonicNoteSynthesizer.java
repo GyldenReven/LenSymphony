@@ -8,13 +8,12 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import java.util.function.BiFunction;
-import java.util.function.IntBinaryOperator;
 import java.util.function.IntUnaryOperator;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
- * Le type ComplexHarmonicNoteSynthesize
+ * ComplexHarmonicNoteSynthesize is a class allowing to synthetize more complex harmonics
  *
  * @author simon.cohet
  *
@@ -51,7 +50,7 @@ public class ComplexHarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         
-        double[] baseSyn = synthesizer.synthesize(note, tempo, volume);
+        double[] baseSyn = super.synthesize(note, tempo, volume);
         int duration = note.getDuration(tempo);
         int sample = (duration*SAMPLE_RATE)/1000;
         
