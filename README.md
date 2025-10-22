@@ -274,6 +274,13 @@ class ComplexHarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
     + synthesize(Note note, int tempo, double volume): double[]
 }
 
+class VibratoNoteSynthesizer extends NoteSynthesizerDecorator {
+	- depth: int
+	
+	+ VibratoNoteSynthesizer(NoteSynthesizer: synthesizer, depth: int)
+	+ synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -317,7 +324,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Generation of the "pure" sound for a note              | Singleton                   | Evan      |
 | Addition of harmonics to the sound of a note           | Decorator                   | Evan      |
 | Application of an ADSR envelope to the sound of a note |                             |           |
-| Application of a vibrato to the sound of a note        |                             |           |
+| Application of a vibrato to the sound of a note        | Decorator                   | Timothee  |
 | Addition of random noise to the sound of a note        |                             |           |
 | Creating a new instrument                              |                             | Adam      |
 | Synthesis of the bass drum sound                       |                             |           |
