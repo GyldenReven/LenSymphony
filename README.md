@@ -265,6 +265,15 @@ class HarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
     + synthesize(Note note, int tempo, double volume): double[]
 }
 
+class ComplexHarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
+    - harmonicNb: int
+    - a: BiFunction<Integer, Double, Double>
+    - h: IntUnaryOperator
+
+    + ComplexHarmonicNoteSynthesizer(NoteSynthesizer synthesizer, int harmonicNb, h: IntUnaryOperator, a: BiFunction<Integer, Double, Double>)
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
