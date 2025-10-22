@@ -60,7 +60,7 @@ public class ComplexHarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
             double sum = 0.0;
             
             for (int j=2; j<harmonicNb; j++) {
-                sum += a.apply(i, time)*Math.sin(2*Math.PI*h.applyAsInt(i));
+                sum += a.apply(j, time)*(Math.sin(2*Math.PI*h.applyAsInt(j)*note.getFrequency()*time));
             }
             
             baseSyn[i] += (volume / harmonicNb) * sum;
