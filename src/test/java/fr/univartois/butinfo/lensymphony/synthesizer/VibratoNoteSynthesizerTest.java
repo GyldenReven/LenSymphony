@@ -32,7 +32,7 @@ class VibratoNoteSynthesizerTest {
     @Test
     void testVibratoChangesSound() {
         NoteSynthesizer baseSynth = PureSoundNote.getInstance();
-        NoteSynthesizer vibratoSynth = new VibratoNoteSynthesizer(baseSynth, 5);
+        NoteSynthesizer vibratoSynth = new VibratoNoteSynthesizer(baseSynth, 5, 10);
 
         Note note = noteFactory.createNote(NotePitch.of(PitchClass.A, 4), NoteValue.QUARTER);
         double duration = 1.0;
@@ -59,7 +59,7 @@ class VibratoNoteSynthesizerTest {
     @Test
     void testZeroDepthProducesSameSound() {
         NoteSynthesizer baseSynth = PureSoundNote.getInstance();
-        NoteSynthesizer vibratoSynth = new VibratoNoteSynthesizer(baseSynth, 0);
+        NoteSynthesizer vibratoSynth = new VibratoNoteSynthesizer(baseSynth, 0, 10);
 
         Note note = noteFactory.createNote(NotePitch.of(PitchClass.C, 5), NoteValue.HALF);
         double duration = 0.5;
@@ -78,7 +78,7 @@ class VibratoNoteSynthesizerTest {
     void testAmplitudeRange() {
         NoteSynthesizer baseSynth = PureSoundNote.getInstance();
         int depth = 10;
-        NoteSynthesizer vibratoSynth = new VibratoNoteSynthesizer(baseSynth, depth);
+        NoteSynthesizer vibratoSynth = new VibratoNoteSynthesizer(baseSynth, depth, 10);
 
         Note note = noteFactory.createNote(NotePitch.of(PitchClass.F, 4), NoteValue.EIGHTH);
         double duration = 0.25;

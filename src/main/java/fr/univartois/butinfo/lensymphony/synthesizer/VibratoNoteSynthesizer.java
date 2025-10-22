@@ -24,13 +24,20 @@ public class VibratoNoteSynthesizer extends NoteSynthesizerDecorator {
     private int depth;
     
     /**
+     * speed attribute - the speed of the vibrato
+     */
+    private int speed;
+    
+    /**
      * Create a new instance of VibratoNoteSynthesizer
      * @param synthesizer - the used synthesizer
      * @param depth - the degree of variation of the frequence
+     * @param speed - the speed of the vibrato
      */
-    public VibratoNoteSynthesizer(NoteSynthesizer synthesizer, int depth) {
+    public VibratoNoteSynthesizer(NoteSynthesizer synthesizer, int depth, int speed) {
         super(synthesizer);
         this.depth = depth;
+        this.speed = speed;
     }
     
     @Override
@@ -42,7 +49,7 @@ public class VibratoNoteSynthesizer extends NoteSynthesizerDecorator {
         
         for (int i = 0; i <sample ; i++) {
             double time = i / (double) SAMPLE_RATE;
-            baseSyn[i] += depth*Math.sin(2*Math.PI*tempo*time);
+            baseSyn[i] += depth*Math.sin(2*Math.PI*speed*time);
         }     
         return baseSyn;
     }
