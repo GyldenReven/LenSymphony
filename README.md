@@ -164,6 +164,10 @@ enum Instruments {
     + {static} PHONE
     + {static} HANDPAN
     + {static} NOKIA_RING
+    + {static} TRIANGLE
+    + {static} CYMBAL
+    + {static} BASS_DRUM
+    + {static} TIMPANI
 
     - {final} synthesizer: NoteSynthesizer
 
@@ -320,6 +324,62 @@ class AdsrNoteSynthesizer extends NoteSynthesizerDecorator {
     + synthesize(Note note, int tempo, double volume): double[]
 }
 
+class TriangleNoteSynthesizer implements NoteSynthesizer {
+	- {static} INSTANCE: TriangleNoteSynthesizer
+	- {static} N: int
+	
+	- TriangleNoteSynthesizer()
+	+ {static} getInstance(): TriangleNoteSynthesizer
+	+ synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class BassDrumNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: BassDrumNoteSynthesizer
+	- end: int
+	- start: int
+	- BassDrumNoteSynthesizer()
+	+ getInstance(): BassDrumNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+}
+
+
+class CymbalNoteSynthesizer implements NoteSynthesizer {
+    + {static} A
+    + {static} D
+    - {static} INSTANCE : CymbalNoteSynthesizer
+
+    + CymbalNoteSynthesizer()
+    + getInstance() : CymbalNoteSynthesizer
+    + synthesize(Note note, int tempo, double volume): double[]
+
+class TimpaniNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: TimpaniNoteSynthesizer
+	
+	- TimpaniNoteSynthesizer()
+	+ getInstance(): TimpaniNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+
+}
+
+class SnareNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: SnareNoteSynthesizer
+	
+	+ SnareNoteSynthesizer(a: double)
+	+ getInstance(): SnareNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+
+}
+
+class XylophoneNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: XylophoneNoteSynthesizer
+    - {static} N: int
+	
+	+ XylophoneNoteSynthesizer()
+	+ getInstance(): XylophoneNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -366,13 +426,13 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Application of a vibrato to the sound of a note        | Decorator                   | Timothee  |
 | Addition of random noise to the sound of a note        | Decorator                   | Evan      |
 | Creating a new instrument                              |                             | Adam      |
-| Synthesis of the bass drum sound                       |                             |           |
-| Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
-| Synthesis of the timpani sound                         |                             |           |
-| Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |           |
+| Synthesis of the bass drum sound                       | Strategy + Singleton        | Timothee  |
+| Synthesis of the snare drum sound                      | Strategy + Singleton        | Evan      |
+| Synthesis of the cymbal sound                          | Strategy + Singleton        | Adam      |
+| Synthesis of the triangle sound                        | Strategy + Singleton        | Simon     |
+| Synthesis of the timpani sound                         | Strategy + Singleton        | Simon     |
+| Synthesis of the xylophone sound                       | Strategy + Singleton        | Evan      |
+| Definition of virtual instruments                      |                             | All       |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 

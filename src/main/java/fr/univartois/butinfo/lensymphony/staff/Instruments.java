@@ -8,12 +8,18 @@
 package fr.univartois.butinfo.lensymphony.staff;
 
 import fr.univartois.butinfo.lensymphony.synthesizer.AdsrNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.BassDrumNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.ComplexHarmonicNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.CymbalNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
+import fr.univartois.butinfo.lensymphony.synthesizer.SnareNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TimpaniNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TriangleNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.XylophoneNoteSynthesizer;
 
 /**
  * Le type Instruments
@@ -243,8 +249,38 @@ public enum Instruments {
             new VibratoNoteSynthesizer(
                 PureSoundNote.getInstance(), 0.02, 15),
             0.0005, 0.02, 0.1, 0.01)
-        );
+        ),
+
+    /**
+     * TRIANGLE - The representation of a triangle
+     */
+    TRIANGLE(TriangleNoteSynthesizer.getInstance()
+        ),
             
+    /**
+     * CYMBAL - The representation of a cymbal sound
+     */
+    CYMBAL(CymbalNoteSynthesizer.getInstance()),
+
+    /**
+     * BASS_DRUM - The representation of a bass drum
+     */
+    BASS_DRUM(BassDrumNoteSynthesizer.getInstance()),
+    
+    /**
+     * BASS_DRUM - The representation of a bass drum
+     */
+    TIMPANI(TimpaniNoteSynthesizer.getInstance()),
+    
+    /**
+     * SNARE - The representation of a snare
+     */
+    SNARE(SnareNoteSynthesizer.getInstance()),
+    
+    /**
+     * XYLOPHONE - The representation of a xylophone
+     */
+    XYLOPHONE(XylophoneNoteSynthesizer.getInstance());
     
     /**
      * The synthesizer of the instrument
@@ -266,4 +302,3 @@ public enum Instruments {
         return synthesizer;
     }
 }
-
