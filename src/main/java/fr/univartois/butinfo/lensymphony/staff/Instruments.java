@@ -9,6 +9,7 @@ package fr.univartois.butinfo.lensymphony.staff;
 
 import fr.univartois.butinfo.lensymphony.synthesizer.AdsrNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.ComplexHarmonicNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.CymbalNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
@@ -243,7 +244,12 @@ public enum Instruments {
             new VibratoNoteSynthesizer(
                 PureSoundNote.getInstance(), 0.02, 15),
             0.0005, 0.02, 0.1, 0.01)
-        );
+        ),
+    
+    /**
+     * CYMBAL - The representation of a cymbal sound
+     */
+    CYMBAL(CymbalNoteSynthesizer.getInstance());
             
     
     /**
