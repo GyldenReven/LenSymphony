@@ -8,6 +8,7 @@
 package fr.univartois.butinfo.lensymphony.staff;
 
 import fr.univartois.butinfo.lensymphony.synthesizer.AdsrNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.BassDrumNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.ComplexHarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.CymbalNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
@@ -250,7 +251,11 @@ public enum Instruments {
      * CYMBAL - The representation of a cymbal sound
      */
     CYMBAL(CymbalNoteSynthesizer.getInstance());
-            
+
+    /**
+     * BASS_DRUM - The representation of a bass drum
+     */
+    BASS_DRUM(BassDrumNoteSynthesizer.getInstance());            
     
     /**
      * The synthesizer of the instrument
