@@ -341,6 +341,16 @@ class BassDrumNoteSynthesizer implements NoteSynthesizer {
 	+ synthesize(Note note, int tempo, double volume): double[]
 }
 
+class CymbalNoteSynthesizer implements NoteSynthesizer {
+    + {static} A
+    + {static} D
+    - {static} INSTANCE : CymbalNoteSynthesizer
+
+    + CymbalNoteSynthesizer()
+    + getInstance() : CymbalNoteSynthesizer
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
