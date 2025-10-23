@@ -376,7 +376,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Application of a vibrato to the sound of a note        | Decorator                   | Timothee  |
 | Addition of random noise to the sound of a note        | Decorator                   | Evan      |
 | Creating a new instrument                              |                             | Adam      |
-| Synthesis of the bass drum sound                       | singleton                   | Timothee  |
+| Synthesis of the bass drum sound                       | strategy + singleton        | Timothee  |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
 | Synthesis of the triangle sound                        |                             |           |
