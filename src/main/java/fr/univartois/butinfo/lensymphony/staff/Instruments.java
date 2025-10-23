@@ -249,22 +249,20 @@ public enum Instruments {
         ),
     
     /**
-<<<<<<< HEAD
      * TRIANGLE - The representation of a triangle
      */
     TRIANGLE(TriangleNoteSynthesizer.getInstance()
-        );
+        ),
             
-=======
+    /**
      * CYMBAL - The representation of a cymbal sound
      */
-    CYMBAL(CymbalNoteSynthesizer.getInstance());
+    CYMBAL(CymbalNoteSynthesizer.getInstance()),
 
     /**
      * BASS_DRUM - The representation of a bass drum
      */
-    BASS_DRUM(BassDrumNoteSynthesizer.getInstance());            
->>>>>>> dev
+    BASS_DRUM(BassDrumNoteSynthesizer.getInstance());
     
     /**
      * The synthesizer of the instrument
