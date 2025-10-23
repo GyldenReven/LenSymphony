@@ -342,12 +342,23 @@ class BassDrumNoteSynthesizer implements NoteSynthesizer {
 	+ synthesize(Note note, int tempo, double volume): double[]
 }
 
+
+class CymbalNoteSynthesizer implements NoteSynthesizer {
+    + {static} A
+    + {static} D
+    - {static} INSTANCE : CymbalNoteSynthesizer
+
+    + CymbalNoteSynthesizer()
+    + getInstance() : CymbalNoteSynthesizer
+    + synthesize(Note note, int tempo, double volume): double[]
+
 class TimpaniNoteSynthesizer implements NoteSynthesizer {
 	- INSTANCE: TimpaniNoteSynthesizer
 	
 	- TimpaniNoteSynthesizer()
 	+ getInstance(): TimpaniNoteSynthesizer
 	+ synthesize(Note note, int tempo, double volume): double[]
+
 }
 
 ' ------------ '
@@ -398,7 +409,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Creating a new instrument                              |                             | Adam      |
 | Synthesis of the bass drum sound                       | strategy + singleton        | Timothee  |
 | Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
+| Synthesis of the cymbal sound                          | strategy + singleton        | Adam      |
 | Synthesis of the triangle sound                        | Strategy + Singleton        | Simon     |
 | Synthesis of the timpani sound                         | Strategy + Singleton        | Simon     |
 | Synthesis of the xylophone sound                       |                             |           |
