@@ -63,14 +63,13 @@ public class BassDrumNoteSynthesizer implements NoteSynthesizer {
         int duration = note.getDuration(tempo);
         int sample = (duration * SAMPLE_RATE) / 1000;
         double[] sinusSound = new double[sample];
-        for (int i = 0; i < sample; i++) {
-            double time = i / (double) SAMPLE_RATE;
-            double frequency = start + (time * (end - start)) / duration;
-            if (note.getFrequency() != 0) {
+        if (note.getFrequency() != 0) {
+            for (int i = 0; i < sample; i++) {
+                double time = i / (double) SAMPLE_RATE;
+                double frequency = start + (time * (end - start)) / duration;
+
                 sinusSound[i] = volume * Math.exp(-5 * time)
                                 * Math.sin(2 * Math.PI * frequency * time);
-            } else {
-                sinusSound[i] = 0;
             }
         }
         return sinusSound;
