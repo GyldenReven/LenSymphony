@@ -164,6 +164,9 @@ enum Instruments {
     + {static} PHONE
     + {static} HANDPAN
     + {static} NOKIA_RING
+    + {static} TRIANGLE
+    + {static} CYMBAL
+    + {static} BASS_DRUM
 
     - {final} synthesizer: NoteSynthesizer
 
@@ -320,6 +323,24 @@ class AdsrNoteSynthesizer extends NoteSynthesizerDecorator {
     + synthesize(Note note, int tempo, double volume): double[]
 }
 
+class TriangleNoteSynthesizer implements NoteSynthesizer {
+	- {static} INSTANCE: TriangleNoteSynthesizer
+	- {static} N: int
+	
+	- TriangleNoteSynthesizer()
+	+ {static} getInstance(): TriangleNoteSynthesizer
+	+ synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class BassDrumNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: BassDrumNoteSynthesizer
+	- end: int
+	- start: int
+	+ BassDrumNoteSynthesizer()
+	+ getInstance(): BassDrumNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -366,10 +387,10 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Application of a vibrato to the sound of a note        | Decorator                   | Timothee  |
 | Addition of random noise to the sound of a note        | Decorator                   | Evan      |
 | Creating a new instrument                              |                             | Adam      |
-| Synthesis of the bass drum sound                       |                             |           |
+| Synthesis of the bass drum sound                       | strategy + singleton        | Timothee  |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
+| Synthesis of the triangle sound                        | Strategy + Singleton        | Simon     |
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
 | Definition of virtual instruments                      |                             |           |
