@@ -399,7 +399,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Creating a new instrument                              |                             | Adam      |
 | Synthesis of the bass drum sound                       | strategy + singleton        | Timothee  |
 | Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
+| Synthesis of the cymbal sound                          | strategy + singleton        | Adam      |
 | Synthesis of the triangle sound                        | Strategy + Singleton        | Simon     |
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
