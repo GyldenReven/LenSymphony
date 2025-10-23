@@ -26,12 +26,12 @@ public class BassDrumNoteSynthesizer implements NoteSynthesizer {
     /**
      * the start attribute: frequency of the start of the note
      */
-    private int start = 60;
+    private static final int start = 60;
 
     /**
      * the end attribute: frequency of the end of the note
      */
-    private int end = 40;
+    private static final int end = 40;
 
     /**
      * Create a new instance of BassDrumNoteSynthesizer.
