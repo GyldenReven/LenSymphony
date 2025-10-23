@@ -73,19 +73,23 @@ public class CymbalNoteSynthesizer implements NoteSynthesizer {
         
         double[] samples = new double[samplesNb];
         
-        for (int i = 0; i < samplesNb; i++) {
-            double t = i / (double) SAMPLE_RATE;
-            double e = 0.0;
-            if(t < A) {
-                e = t / A;
-            }
-            else {
-                e = Math.exp((A - t) / D);
-            }
-            samples[i] = volume * e * rand.nextDouble(-1, 1) * Math.sin(4000 * Math.PI * t);
+        if(note.getFrequency() == 0.0) {
+            return samples;
         }
-        return samples;
+        else {
+            for (int i = 0; i < samplesNb; i++) {
+                double t = i / (double) SAMPLE_RATE;
+                double e;
+                if(t < A) {
+                    e = t / A;
+                }
+                else {
+                    e = Math.exp((A - t) / D);
+                }
+                samples[i] = volume * e * rand.nextDouble(-1, 1) * Math.sin(4000 * Math.PI * t);
+            }
+            return samples; 
+        }
     }
-
 }
 
