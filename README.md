@@ -167,6 +167,7 @@ enum Instruments {
     + {static} TRIANGLE
     + {static} CYMBAL
     + {static} BASS_DRUM
+    + {static} TIMPANI
 
     - {final} synthesizer: NoteSynthesizer
 
@@ -336,10 +337,11 @@ class BassDrumNoteSynthesizer implements NoteSynthesizer {
 	- INSTANCE: BassDrumNoteSynthesizer
 	- end: int
 	- start: int
-	+ BassDrumNoteSynthesizer()
+	- BassDrumNoteSynthesizer()
 	+ getInstance(): BassDrumNoteSynthesizer
 	+ synthesize(Note note, int tempo, double volume): double[]
 }
+
 
 class CymbalNoteSynthesizer implements NoteSynthesizer {
     + {static} A
@@ -349,6 +351,14 @@ class CymbalNoteSynthesizer implements NoteSynthesizer {
     + CymbalNoteSynthesizer()
     + getInstance() : CymbalNoteSynthesizer
     + synthesize(Note note, int tempo, double volume): double[]
+
+class TimpaniNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: TimpaniNoteSynthesizer
+	
+	- TimpaniNoteSynthesizer()
+	+ getInstance(): TimpaniNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+
 }
 
 ' ------------ '
@@ -401,7 +411,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          | strategy + singleton        | Adam      |
 | Synthesis of the triangle sound                        | Strategy + Singleton        | Simon     |
-| Synthesis of the timpani sound                         |                             |           |
+| Synthesis of the timpani sound                         | Strategy + Singleton        | Simon     |
 | Synthesis of the xylophone sound                       |                             |           |
 | Definition of virtual instruments                      |                             |           |
 | Synthesis of the ensemble piece sound                  |                             |           |
