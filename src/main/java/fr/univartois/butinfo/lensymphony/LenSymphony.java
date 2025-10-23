@@ -40,9 +40,6 @@ import fr.univartois.butinfo.lensymphony.staff.Instruments;
 import fr.univartois.butinfo.lensymphony.staff.Staff;
 import fr.univartois.butinfo.lensymphony.synthesizer.MultipleTrackSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
-import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 
 /**
  * The LenSymphony class provides a simple application to synthesize and play music from a
