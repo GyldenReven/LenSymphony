@@ -18,6 +18,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.SnareNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.TriangleNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.XylophoneNoteSynthesizer;
 
 /**
  * Le type Instruments
@@ -268,7 +269,12 @@ public enum Instruments {
     /**
      * SNARE - The representation of a snare
      */
-    SNARE(SnareNoteSynthesizer.getInstance());
+    SNARE(SnareNoteSynthesizer.getInstance()),
+    
+    /**
+     * XYLOPHONE - The representation of a xylophone
+     */
+    XYLOPHONE(XylophoneNoteSynthesizer.getInstance());
     
     /**
      * The synthesizer of the instrument
