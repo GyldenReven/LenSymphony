@@ -323,6 +323,7 @@ class AdsrNoteSynthesizer extends NoteSynthesizerDecorator {
 
 class TriangleNoteSynthesizer implements NoteSynthesizer {
 	- {static} INSTANCE: TriangleNoteSynthesizer
+	- {static} N: int
 	
 	- TriangleNoteSynthesizer()
 	+ {static} getInstance(): TriangleNoteSynthesizer
