@@ -16,6 +16,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.SnareNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TimpaniNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.TriangleNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoNoteSynthesizer;
 
@@ -264,6 +265,11 @@ public enum Instruments {
      * BASS_DRUM - The representation of a bass drum
      */
     BASS_DRUM(BassDrumNoteSynthesizer.getInstance()),
+    
+    /**
+     * BASS_DRUM - The representation of a bass drum
+     */
+    TIMPANI(TimpaniNoteSynthesizer.getInstance()),
     
     /**
      * SNARE - The representation of a snare
