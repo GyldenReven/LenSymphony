@@ -8,7 +8,6 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
-import fr.univartois.butinfo.lensymphony.notes.Rest;
 
 import java.util.Random;
 
@@ -75,9 +74,7 @@ public class CymbalNoteSynthesizer implements NoteSynthesizer {
         double[] samples = new double[samplesNb];
         
         if(note.getFrequency() == 0.0) {
-            for(int i = 0; i < samplesNb; i++) {
-                samples[i] = 0.0;
-            }
+            return samples; 
         }
         else {
             for (int i = 0; i < samplesNb; i++) {
@@ -90,9 +87,9 @@ public class CymbalNoteSynthesizer implements NoteSynthesizer {
                     e = Math.exp((A - t) / D);
                 }
                 samples[i] = volume * e * rand.nextDouble(-1, 1) * Math.sin(4000 * Math.PI * t);
-            }  
+            }
+            return samples; 
         }
-        return samples; 
     }
 }
 
