@@ -94,7 +94,7 @@ public final class LenSymphony {
         for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
             List<Note> notes = entry.getValue();
             if(i%4 == 0) {
-                staffs.add(new Staff(notes, Instruments.PIANO));
+                staffs.add(new Staff(notes, Instruments.VIOLIN));
             }
             else if (i%4 == 1) {
                 staffs.add(new Staff(notes, Instruments.GUITAR));
