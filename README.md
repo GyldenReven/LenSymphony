@@ -164,6 +164,7 @@ enum Instruments {
     + {static} PHONE
     + {static} HANDPAN
     + {static} NOKIA_RING
+    + {static} CYMBAL
 
     - {final} synthesizer: NoteSynthesizer
 
