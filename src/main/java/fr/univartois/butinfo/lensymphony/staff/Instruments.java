@@ -15,6 +15,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TriangleNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoNoteSynthesizer;
 
 /**
@@ -248,6 +249,12 @@ public enum Instruments {
         ),
     
     /**
+     * TRIANGLE - The representation of a triangle
+     */
+    TRIANGLE(TriangleNoteSynthesizer.getInstance()
+        ),
+            
+    /**
      * CYMBAL - The representation of a cymbal sound
      */
     CYMBAL(CymbalNoteSynthesizer.getInstance()),
@@ -255,7 +262,7 @@ public enum Instruments {
     /**
      * BASS_DRUM - The representation of a bass drum
      */
-    BASS_DRUM(BassDrumNoteSynthesizer.getInstance());            
+    BASS_DRUM(BassDrumNoteSynthesizer.getInstance());
     
     /**
      * The synthesizer of the instrument
