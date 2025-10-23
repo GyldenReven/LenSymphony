@@ -40,9 +40,6 @@ import fr.univartois.butinfo.lensymphony.staff.Instruments;
 import fr.univartois.butinfo.lensymphony.staff.Staff;
 import fr.univartois.butinfo.lensymphony.synthesizer.MultipleTrackSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
-import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 
 /**
  * The LenSymphony class provides a simple application to synthesize and play music from a
@@ -97,7 +94,7 @@ public final class LenSymphony {
         for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
             List<Note> notes = entry.getValue();
             if(i%4 == 0) {
-                staffs.add(new Staff(notes, Instruments.VIOLIN));
+                staffs.add(new Staff(notes, Instruments.PIANO));
             }
             else if (i%4 == 1) {
                 staffs.add(new Staff(notes, Instruments.GUITAR));
