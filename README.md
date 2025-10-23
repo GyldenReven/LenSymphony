@@ -320,6 +320,15 @@ class AdsrNoteSynthesizer extends NoteSynthesizerDecorator {
     + synthesize(Note note, int tempo, double volume): double[]
 }
 
+class BassDrumNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: BassDrumNoteSynthesizer
+	- end: int
+	- start: int
+	+ BassDrumNoteSynthesizer()
+	+ getInstance(): BassDrumNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -366,7 +375,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Application of a vibrato to the sound of a note        | Decorator                   | Timothee  |
 | Addition of random noise to the sound of a note        | Decorator                   | Evan      |
 | Creating a new instrument                              |                             | Adam      |
-| Synthesis of the bass drum sound                       |                             |           |
+| Synthesis of the bass drum sound                       | singleton                   | Timothee  |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
 | Synthesis of the triangle sound                        |                             |           |
