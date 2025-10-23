@@ -75,7 +75,6 @@ public class CymbalNoteSynthesizer implements NoteSynthesizer {
         
         if(note.getFrequency() == 0.0) {
             return samples;
-            
         }
         else {
             for (int i = 0; i < samplesNb; i++) {
