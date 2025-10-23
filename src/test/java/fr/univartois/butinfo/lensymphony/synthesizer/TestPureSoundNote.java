@@ -20,7 +20,7 @@ import fr.univartois.butinfo.lensymphony.notes.PitchClass;
 import fr.univartois.butinfo.lensymphony.notes.SimpleNote;
 
 /**
- * Le type TestPureSoundNote
+ * TestPureSoundNote type
  *
  * @author evan.lenglart
  *

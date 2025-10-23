@@ -24,14 +24,24 @@
 package fr.univartois.butinfo.lensymphony;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
+import fr.univartois.butinfo.lensymphony.musicscore.MusicScore;
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.ConcreteNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.staff.Instruments;
+import fr.univartois.butinfo.lensymphony.staff.Staff;
+import fr.univartois.butinfo.lensymphony.synthesizer.MultipleTrackSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 
 /**
@@ -47,15 +57,8 @@ public final class LenSymphony {
 
     /**
      * The note factory used to create notes.
-     * TODO: You have to set it with your own implementation.
      */
-    private static AbstractNoteFactory noteFactory = null;
-
-    /**
-     * The note synthesizer used to synthesize notes.
-     * TODO: You have to set it with your own implementation.
-     */
-    private static NoteSynthesizer noteSynthesizer = null;
+    private static AbstractNoteFactory noteFactory = ConcreteNoteFactory.getInstance();
 
     /**
      * Disables instantiation.
@@ -87,11 +90,31 @@ public final class LenSymphony {
         saxParser.parse(new File(args[0]), handler);
 
         // Creating a musical score from the parsed data.
-        // TODO: Instantiate your representation of a musical score here.
+        
+        Map<String, List<Note>> parts = handler.getParts();
+        List<Staff> staffs = new ArrayList<>(); 
+        int i = 0;
+        for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
+            List<Note> notes = entry.getValue();
+            if(i%4 == 0) {
+                staffs.add(new Staff(notes, Instruments.VIOLIN));
+            }
+            else if (i%4 == 1) {
+                staffs.add(new Staff(notes, Instruments.GUITAR));
+            }
+            else if (i%4 == 2) {
+                staffs.add(new Staff(notes, Instruments.PIANO));
+            }
+            else {
+                staffs.add(new Staff(notes, Instruments.FLUTE));
+            }
+            i++;   
+        }
+        
+        MusicScore score = new MusicScore(staffs, handler.getTempo());
 
         // Synthesizing and playing the music.
-        // TODO: Use the musical score instead of the parsed data directly.
-        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(handler.getTempo(), handler.getNotes(), noteSynthesizer);
+        MusicSynthesizer musicSynthetizer = MultipleTrackSynthesizer.createFromScore(score);
         musicSynthetizer.synthesize();
         musicSynthetizer.play();
     }

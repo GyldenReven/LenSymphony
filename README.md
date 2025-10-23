@@ -94,10 +94,18 @@ class DottedNote implements Note {
 	+ getDuration(tempo: int): int
 }
 
+class FermataNote implements Note {
+	- note: Note
+	+ FermataNote(note: Note)
+	+ getFrequency(): double
+	+ getDuration(tempo: int): int
+}
+
 SimpleNote --> NoteValue
 SimpleNote --> NotePitch
 Rest --> NoteValue
 DottedNote --> Note
+FermataNote --> Note
 
 class TiedNote implements Note {
 	- notes: List<Note>
@@ -133,6 +141,64 @@ interface AbstractNoteFactory {
 
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
+
+enum Instruments {
+    + {static} KAZOO
+    + {static} TROMBONE
+    + {static} VIOLIN
+    + {static} GUITAR
+    + {static} PIANO
+    + {static} FLUTE
+    + {static} CLARINET
+    + {static} HARPSICHORD
+    + {static} ORGAN
+    + {static} SAXOPHONE
+    + {static} CELLO
+    + {static} MARIMBA
+    + {static} BASS_CLARINET
+    + {static} FRENCH_HORN
+    + {static} HARP
+    + {static} ENGLISH_HORN
+    + {static} TRUMPET
+    + {static} OBOE
+    + {static} PHONE
+    + {static} HANDPAN
+    + {static} NOKIA_RING
+
+    - {final} synthesizer: NoteSynthesizer
+
+    - Instruments(synthesizer: NoteSynthesizer)
+    + getSynthesizer(): NoteSynthesizer
+}
+
+Instruments --> NoteSynthesizer
+
+class Staff implements Iterable {
+    - listNotes: List<Note>
+    - instrument: Instruments
+
+    + Staff(listNotes: List<Note>, instrument: Instruments)
+    + Staff(instrument: Instruments)
+    + iterator(): Iterator<Note>
+    + addNote(Note note): void
+    + getInstrument(): Instruments
+}
+
+Staff --> Instruments
+Staff --> Note
+
+class MusicScore implements Iterable {
+- staffList: List<Staff>
+- tempo: int
+
++ MusicScore(staffList: List<Staff>, tempo: int)
++ getTempo(): int
++ iterator(): Iterator<Staff>
++ addStaff(Staff staff): void
+
+}
+
+MusicScore --> Staff
 
 ' ------- '
 ' Parsing '
@@ -186,8 +252,73 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
     + getSamples(): double[]
 }
 
+class MultipleTrackSynthesizer implements MusicSynthesizer {
+    - synthesizers : List<MusicSynthesizer>
+
+    + MultipleTrackSynthesizer()
+    + {static} createFromScore(score: MusicScore): void
+    + add(MusicSynthesizer): void
+    + synthesize(): void
+    + getSamples(): double[]
+    - getSamplesMaxSize(): void
+}
+
+MultipleTrackSynthesizer --> MusicSynthesizer
+
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
+
+abstract class NoteSynthesizerDecorator implements NoteSynthesizer {
+    # synthesizer: NoteSynthesizer
+
+    + NoteSynthesizerDecorator(NoteSynthesizer synthesizer)
+    + synthesize(Note note, int tempo, double volume): double[]
+
+}
+
+NoteSynthesizerDecorator --> Note
+
+class HarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
+    - harmonicNb: int
+
+    + HarmonicNoteSynthesizer(NoteSynthesizer synthesizer, int harmonicNb)
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+class ComplexHarmonicNoteSynthesizer extends NoteSynthesizerDecorator {
+    - harmonicNb: int
+    - a: BiFunction<Integer, Double, Double>
+    - h: IntUnaryOperator
+
+    + ComplexHarmonicNoteSynthesizer(NoteSynthesizer synthesizer, int harmonicNb, h: IntUnaryOperator, a: BiFunction<Integer, Double, Double>)
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+class VibratoNoteSynthesizer extends NoteSynthesizerDecorator {
+	- depth: double
+    - speed: int
+	
+	+ VibratoNoteSynthesizer(NoteSynthesizer: synthesizer, depth: double, speed: int)
+	+ synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+class SoundNoteSynthesizer extends NoteSynthesizerDecorator {
+    - intensity: double
+    - random: Random
+
+    # SoundNoteSynthesizer(NoteSynthesizer synthesizer, double intensity)
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+class AdsrNoteSynthesizer extends NoteSynthesizerDecorator {
+    - a: double
+    - d: double
+    - s: double
+    - r: double
+
+    + AdsrNoteSynthesizer(NoteSynthesizer synthesizer, double a, double d, double s, double r)
+    + synthesize(Note note, int tempo, double volume): double[]
+}
 
 ' ------------ '
 ' Main classes '
@@ -221,17 +352,20 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note/silence value                 |                             |           |
 | Representation of a musical note                       |                             | Timothee  |
 | Representation of a silence                            |                             | Simon     |
-| Representation of a point on a note                    |                             |           |
+| Representation of a point on a note                    | Decorator                   | Timothee  |
+| Representation of a fermata                            | Decorator                   | Timothee  |
 | Representation of a tie between notes                  | Composite                   | Simon     |
-| Representation of a staff                              |                             |           |
+| Representation of a staff                              | Iterable                    | Evan      |
 | Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
+| Synthesis of a multiple staff score                    | Composite                   | Simon     |
+| Representation of a musical piece                      | Iterable                    | Adam      |
 | Creation of musical elements (notes, silences)         | AbstractFactory + Singleton | Adam      |
 | Generation of the "pure" sound for a note              | Singleton                   | Evan      |
-| Addition of harmonics to the sound of a note           |                             |           |
-| Application of an ADSR envelope to the sound of a note |                             |           |
-| Application of a vibrato to the sound of a note        |                             |           |
-| Addition of random noise to the sound of a note        |                             |           |
+| Addition of harmonics to the sound of a note           | Decorator                   | Evan      |
+| Application of an ADSR envelope to the sound of a note | Decorator                   | Adam      |
+| Application of a vibrato to the sound of a note        | Decorator                   | Timothee  |
+| Addition of random noise to the sound of a note        | Decorator                   | Evan      |
+| Creating a new instrument                              |                             | Adam      |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
