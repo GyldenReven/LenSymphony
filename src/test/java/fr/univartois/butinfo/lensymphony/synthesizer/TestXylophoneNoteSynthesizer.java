@@ -27,6 +27,13 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * TestXylophoneNoteSynthesizer type
+ *
+ * @author evan.lenglart
+ *
+ * @version 0.1.0
+ */
 class TestXylophoneNoteSynthesizer {
 
     /**
