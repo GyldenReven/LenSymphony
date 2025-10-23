@@ -250,7 +250,7 @@ public enum Instruments {
     /**
      * CYMBAL - The representation of a cymbal sound
      */
-    CYMBAL(CymbalNoteSynthesizer.getInstance());
+    CYMBAL(CymbalNoteSynthesizer.getInstance()),
 
     /**
      * BASS_DRUM - The representation of a bass drum
