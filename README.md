@@ -164,6 +164,7 @@ enum Instruments {
     + {static} PHONE
     + {static} HANDPAN
     + {static} NOKIA_RING
+    + {static} TRIANGLE
 
     - {final} synthesizer: NoteSynthesizer
 
@@ -320,6 +321,14 @@ class AdsrNoteSynthesizer extends NoteSynthesizerDecorator {
     + synthesize(Note note, int tempo, double volume): double[]
 }
 
+class TriangleNoteSynthesizer implements NoteSynthesizer {
+	- {static} INSTANCE: TriangleNoteSynthesizer
+	
+	- TriangleNoteSynthesizer()
+	+ {static} getInstance(): TriangleNoteSynthesizer
+	+ synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -369,7 +378,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
+| Synthesis of the triangle sound                        | Strategy + Singleton        | Simon     |
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
 | Definition of virtual instruments                      |                             |           |
