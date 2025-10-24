@@ -308,7 +308,7 @@ public enum Instruments {
      * @param synthesizer - the synthesizer of the instrument
      */
     private Instruments(NoteSynthesizer synthesizer) {
-        this(synthesizer,0.2);
+        this(synthesizer,0.5);
     }
     
     /**
