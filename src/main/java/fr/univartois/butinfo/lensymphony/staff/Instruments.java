@@ -14,6 +14,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.CymbalNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
+import fr.univartois.butinfo.lensymphony.synthesizer.SawToothSoundNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.SnareNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.TimpaniNoteSynthesizer;
@@ -201,13 +202,7 @@ public enum Instruments {
     /**
      * TRUMPET - The representation of a trumpet
      */
-    TRUMPET(new HarmonicNoteSynthesizer( //oui
-            new AdsrNoteSynthesizer(
-                new VibratoNoteSynthesizer(
-                    PureSoundNote.getInstance(), 0.02, 5),
-                0.05, 0.1, 0.7, 0.4),
-            10)
-        ),
+    TRUMPET(new AdsrNoteSynthesizer(new VibratoNoteSynthesizer(SawToothSoundNote.getInstance(), 0.008, 3), 0.02, 0.05, 0.5, 0.3), 0.4),
     
     /**
      * OBOE - The representation of a oboe
