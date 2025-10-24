@@ -34,7 +34,6 @@ import javax.xml.parsers.SAXParserFactory;
 import fr.univartois.butinfo.lensymphony.musicscore.MusicScore;
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
-import fr.univartois.butinfo.lensymphony.notes.ConcreteNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.notes.TransposedNoteFactory;
 import fr.univartois.butinfo.lensymphony.staff.Instruments;
@@ -94,11 +93,7 @@ public final class LenSymphony {
         int i = 0;
         for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
             List<Note> notes = entry.getValue();
-<<<<<<< HEAD
-            if(i%4 == 0) {
-=======
             if(i%6 <= 1) {
->>>>>>> 4fbb536e0f39d22f33af10a8cb4a4cf826e3648e
                 staffs.add(new Staff(notes, Instruments.XYLOPHONE));
             }
             else if (i%6 == 2) {
