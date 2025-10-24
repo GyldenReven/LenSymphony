@@ -170,9 +170,11 @@ enum Instruments {
     + {static} TIMPANI
 
     - {final} synthesizer: NoteSynthesizer
+    - volume: double
 
     - Instruments(synthesizer: NoteSynthesizer)
     + getSynthesizer(): NoteSynthesizer
+    + getVolume(): double
 }
 
 Instruments --> NoteSynthesizer
@@ -245,13 +247,13 @@ interface MusicSynthesizer {
 }
 
 class SimpleMusicSynthesizer implements MusicSynthesizer {
-    - {static} DEFAULT_VOLUME: double
+    - volume: double
     - notes: Iterable<Note>
     - synthesizer: NoteSynthesizer
     - tempo: int
     - samples: double[]
 
-    + SimpleMusicSynthesizer(tempo: int, notes: Iterable<Note>, synthetizer: NoteSynthesizer)
+    + SimpleMusicSynthesizer(tempo: int, notes: Iterable<Note>, synthetizer: NoteSynthesizer, volume: double)
     + synthesize(): void
     + getSamples(): double[]
 }
