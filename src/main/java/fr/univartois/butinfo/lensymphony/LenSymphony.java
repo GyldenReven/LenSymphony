@@ -94,17 +94,23 @@ public final class LenSymphony {
         int i = 0;
         for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
             List<Note> notes = entry.getValue();
+<<<<<<< HEAD
             if(i%4 == 0) {
+=======
+            if(i%6 <= 1) {
+>>>>>>> 4fbb536e0f39d22f33af10a8cb4a4cf826e3648e
                 staffs.add(new Staff(notes, Instruments.XYLOPHONE));
             }
-            else if (i%4 == 1) {
-                staffs.add(new Staff(notes, Instruments.GUITAR));
+            else if (i%6 == 2) {
+                staffs.add(new Staff(notes, Instruments.TRIANGLE));
             }
-            else if (i%4 == 2) {
-                staffs.add(new Staff(notes, Instruments.PIANO));
+            else if (i%6 == 3) {
+                staffs.add(new Staff(notes, Instruments.SNARE));
             }
-            else {
-                staffs.add(new Staff(notes, Instruments.FLUTE));
+            else if (i%6 == 4) {
+                staffs.add(new Staff(notes, Instruments.BASS_DRUM));
+            } else {
+                staffs.add(new Staff(notes, Instruments.CYMBAL));
             }
             i++;   
         }
