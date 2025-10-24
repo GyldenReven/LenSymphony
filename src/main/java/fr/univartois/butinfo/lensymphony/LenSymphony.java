@@ -36,6 +36,7 @@ import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.ConcreteNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.notes.TransposedNoteFactory;
 import fr.univartois.butinfo.lensymphony.staff.Instruments;
 import fr.univartois.butinfo.lensymphony.staff.Staff;
 import fr.univartois.butinfo.lensymphony.synthesizer.MultipleTrackSynthesizer;
@@ -55,7 +56,7 @@ public final class LenSymphony {
     /**
      * The note factory used to create notes.
      */
-    private static AbstractNoteFactory noteFactory = ConcreteNoteFactory.getInstance();
+    private static AbstractNoteFactory noteFactory = new TransposedNoteFactory(0);
 
     /**
      * Disables instantiation.
@@ -94,7 +95,7 @@ public final class LenSymphony {
         for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
             List<Note> notes = entry.getValue();
             if(i%4 == 0) {
-                staffs.add(new Staff(notes, Instruments.VIOLIN));
+                staffs.add(new Staff(notes, Instruments.XYLOPHONE));
             }
             else if (i%4 == 1) {
                 staffs.add(new Staff(notes, Instruments.GUITAR));
