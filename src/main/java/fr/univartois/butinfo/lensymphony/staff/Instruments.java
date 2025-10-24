@@ -14,10 +14,13 @@ import fr.univartois.butinfo.lensymphony.synthesizer.CymbalNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureSoundNote;
+import fr.univartois.butinfo.lensymphony.synthesizer.SawToothSoundNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.SnareNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.SquareSoundNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.TimpaniNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.TriangleNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TriangularSoundNote;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.XylophoneNoteSynthesizer;
 
@@ -167,7 +170,7 @@ public enum Instruments {
     FRENCH_HORN(new ComplexHarmonicNoteSynthesizer(
             new AdsrNoteSynthesizer(
                 new VibratoNoteSynthesizer(
-                    PureSoundNote.getInstance(), 0.012, 4),
+                    TriangularSoundNote.getInstance(), 0.012, 4),
                 0.15, 0.2, 0.7, 0.5),
             6,
             i -> i,                       
@@ -215,7 +218,7 @@ public enum Instruments {
     OBOE(new HarmonicNoteSynthesizer( //oui
             new AdsrNoteSynthesizer(
                 new VibratoNoteSynthesizer(
-                    PureSoundNote.getInstance(), 0.01, 4),
+                    SquareSoundNote.getInstance(), 0.01, 4),
                 0.1, 0.15, 0.65, 0.3),
             12)
         ),
@@ -223,10 +226,10 @@ public enum Instruments {
     /**
      * PHONE - The representation of a phone ringtone
      */
-    PHONE(new ComplexHarmonicNoteSynthesizer( //oui
+    PHONE(new ComplexHarmonicNoteSynthesizer(
             new AdsrNoteSynthesizer(
                 new VibratoNoteSynthesizer(
-                    PureSoundNote.getInstance(), 0, 0),
+                        PureSoundNote.getInstance(), 0, 0),
                 0, 0, 0, 0),
             11, i -> i * 3, (i, t) -> 1.0 / (i + 1))
         ),
@@ -237,7 +240,7 @@ public enum Instruments {
     HANDPAN(new ComplexHarmonicNoteSynthesizer(
             new AdsrNoteSynthesizer(
                 new VibratoNoteSynthesizer(
-                    PureSoundNote.getInstance(), 0.1, 15),
+                    TriangularSoundNote.getInstance(), 0.1, 15),
                 0.005, 0.02, 0.8, 0.05),
             5, i -> 2*i, (i, t) -> Math.pow(0.5, i*t))
         ),
