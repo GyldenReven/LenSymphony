@@ -43,7 +43,7 @@ class MultipleTrackSynthesizerTest {
 
     @Test
     void testSingleSimpleSynthesizer() {
-        MusicSynthesizer simpleSynth = new SimpleMusicSynthesizer(120, List.of(noteA4), PureSoundNote.getInstance());
+        MusicSynthesizer simpleSynth = new SimpleMusicSynthesizer(120, List.of(noteA4), PureSoundNote.getInstance(),0.5);
         multiSynth.add(simpleSynth);
 
         multiSynth.synthesize();
@@ -55,8 +55,8 @@ class MultipleTrackSynthesizerTest {
 
     @Test
     void testTwoSimpleSynthesizersCombinedAndNormalized() {
-        MusicSynthesizer synth1 = new SimpleMusicSynthesizer(120, List.of(noteA4), PureSoundNote.getInstance());
-        MusicSynthesizer synth2 = new SimpleMusicSynthesizer(120, List.of(noteC4), PureSoundNote.getInstance());
+        MusicSynthesizer synth1 = new SimpleMusicSynthesizer(120, List.of(noteA4), PureSoundNote.getInstance(),0.5);
+        MusicSynthesizer synth2 = new SimpleMusicSynthesizer(120, List.of(noteC4), PureSoundNote.getInstance(),0.5);
 
         multiSynth.add(synth1);
         multiSynth.add(synth2);

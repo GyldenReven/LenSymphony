@@ -170,9 +170,11 @@ enum Instruments {
     + {static} TIMPANI
 
     - {final} synthesizer: NoteSynthesizer
+    - volume: double
 
     - Instruments(synthesizer: NoteSynthesizer)
     + getSynthesizer(): NoteSynthesizer
+    + getVolume(): double
 }
 
 Instruments --> NoteSynthesizer
@@ -245,13 +247,13 @@ interface MusicSynthesizer {
 }
 
 class SimpleMusicSynthesizer implements MusicSynthesizer {
-    - {static} DEFAULT_VOLUME: double
+    - volume: double
     - notes: Iterable<Note>
     - synthesizer: NoteSynthesizer
     - tempo: int
     - samples: double[]
 
-    + SimpleMusicSynthesizer(tempo: int, notes: Iterable<Note>, synthetizer: NoteSynthesizer)
+    + SimpleMusicSynthesizer(tempo: int, notes: Iterable<Note>, synthetizer: NoteSynthesizer, volume: double)
     + synthesize(): void
     + getSamples(): double[]
 }
@@ -380,6 +382,45 @@ class XylophoneNoteSynthesizer implements NoteSynthesizer {
 
 }
 
+class TriangularSoundNote implements NoteSynthesizer {
+    - INSTANCE : TriangularSoundNote
+    
+    - TriangularSoundNote()
+    + {static} getInstance(): TriangularSoundNote
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+class SquareSoundNote implements NoteSynthesizer {
+    - INSTANCE : SquareSoundNote
+    
+    - SquareSoundNote()
+    + {static} getInstance(): SquareSoundNote
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+class SawToothSoundNote implements NoteSynthesizer {
+    - INSTANCE : SawToothSoundNote
+    
+    - SawToothSoundNote()
+    + {static} getInstance(): SawToothSoundNote
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+class TransposedNoteFactory implements AbstractNoteFactory {
+    - transposition: int
+
+    + TransposedNoteFactory(int transposition)
+    - transpose(NotePitch originalPitch): NotePitch
+    + createRest(NoteValue value): Note
+    + createNote(NotePitch pitch, NoteValue value): Note
+    + createDottedNote(Note note): Note
+    + createFermataOn(Note note): Note
+    + createTiedNotes(List<Note> notes): Note
+}
+
+TransposedNoteFactory --> NotePitch
+TransposedNoteFactory --> Note
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -393,6 +434,7 @@ class Example {
 class LenSymphony {
     - {static} noteFactory: AbstractNoteFactory
     - {static} noteSynthesizer: NoteSynthesizer
+    - {static} createOptions(): Options
     + {static} main(args: String[]): void
 }
 
@@ -433,8 +475,8 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Synthesis of the timpani sound                         | Strategy + Singleton        | Simon     |
 | Synthesis of the xylophone sound                       | Strategy + Singleton        | Evan      |
 | Definition of virtual instruments                      |                             | All       |
-| Synthesis of the ensemble piece sound                  |                             |           |
-| Command line management                                |                             |           |
+| Synthesis of the ensemble piece sound                  |                             | Simon     |
+| Command line management                                |                             | Simon     |
 
 ## Team
 

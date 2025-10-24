@@ -39,9 +39,9 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
 public final class SimpleMusicSynthesizer implements MusicSynthesizer {
 
     /**
-     * The default volume level for the notes.
+     * The volume level for the notes.
      */
-    private static final double DEFAULT_VOLUME = 0.5;
+    private double volume;
 
     /**
      * The tempo of the music in beats per minute (BPM).
@@ -69,12 +69,14 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
      * @param tempo The tempo of the music in beats per minute (BPM).
      * @param notes The notes to play in the audio stream.
      * @param synthetizer The note synthesizer used to generate the audio samples.
+     * @param volume : The volume level for the notes.
      */
-    public SimpleMusicSynthesizer(int tempo, Iterable<Note> notes, NoteSynthesizer synthetizer) {
+    public SimpleMusicSynthesizer(int tempo, Iterable<Note> notes, NoteSynthesizer synthetizer, double volume) {
         this.tempo = tempo;
         this.notes = notes;
         this.synthesizer = synthetizer;
         this.samples = new double[0];
+        this.volume = volume;
     }
 
     /*
@@ -86,7 +88,7 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
     public void synthesize() {
         for (Note note : notes) {
             // Synthesizing the sound samples for this note.
-            double[] noteSamples = synthesizer.synthesize(note, tempo, DEFAULT_VOLUME);
+            double[] noteSamples = synthesizer.synthesize(note, tempo, volume);
 
             // Appending the samples to the overall audio stream.
             int previousLength = samples.length;
