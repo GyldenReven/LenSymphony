@@ -31,8 +31,12 @@ import java.util.Map;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
+import org.apache.commons.cli.CommandLine;
+import org.apache.commons.cli.CommandLineParser;
+import org.apache.commons.cli.DefaultParser;
 import org.apache.commons.cli.Option;
 import org.apache.commons.cli.Options;
+import org.apache.commons.cli.ParseException;
 
 import fr.univartois.butinfo.lensymphony.musicscore.MusicScore;
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
@@ -78,7 +82,7 @@ public final class LenSymphony {
 
         Option input = new Option("i", "input", true, "allow to specify the input file");
         input.setArgName("file");
-        input.setOptionalArg(false);
+        input.setRequired(true);
         options.addOption(input);
 
         Option output = new Option("o", "output", true, "allow to specify an output file (optional)");
@@ -104,46 +108,52 @@ public final class LenSymphony {
      * @throws Exception If any error occurs.
      */
     public static void main(String[] args) throws Exception {
-        if (args.length != 1) {
-            // The command line is invalid.
-            throw new IllegalArgumentException("MusicXML file is required as single argument");
-        }
+        // create the parser
+        CommandLineParser parser = new DefaultParser();
+        try {
+            // parse the command line arguments
+            CommandLine line = parser.parse(createOptions(), args);
 
-        // Creating the SAX parser.
-        SAXParserFactory factory = SAXParserFactory.newInstance();
-        SAXParser saxParser = factory.newSAXParser();
+            // Creating the SAX parser.
+            SAXParserFactory factory = SAXParserFactory.newInstance();
+            SAXParser saxParser = factory.newSAXParser();
 
-        // Parsing the MusicXML file.
-        MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
-        saxParser.parse(new File(args[0]), handler);
+            // Parsing the MusicXML file.
+            MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
+            saxParser.parse(new File(line.getOptionValue("input")), handler);
 
-        // Creating a musical score from the parsed data.
+            // Creating a musical score from the parsed data.
 
-        Map<String, List<Note>> parts = handler.getParts();
-        List<Staff> staffs = new ArrayList<>();
-        int i = 0;
-        for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
-            List<Note> notes = entry.getValue();
-            if (i % 6 <= 1) {
-                staffs.add(new Staff(notes, Instruments.XYLOPHONE));
-            } else if (i % 6 == 2) {
-                staffs.add(new Staff(notes, Instruments.TRIANGLE));
-            } else if (i % 6 == 3) {
-                staffs.add(new Staff(notes, Instruments.SNARE));
-            } else if (i % 6 == 4) {
-                staffs.add(new Staff(notes, Instruments.BASS_DRUM));
-            } else {
-                staffs.add(new Staff(notes, Instruments.CYMBAL));
+            Map<String, List<Note>> parts = handler.getParts();
+            List<Staff> staffs = new ArrayList<>();
+
+            String[] voices = line.getOptionValues("voice");
+            for (String voice : voices) {
+                String[] v = voice.split(":");
+                if (v.length != 2) {
+                    throw new IllegalArgumentException("Error : voices should be of form id:instrument");
+                }
+                staffs.add(new Staff(parts.get(v[0]), Instruments.valueOf(v[1].toUpperCase())));
             }
-            i++;
+            
+            MusicScore score = new MusicScore(staffs, handler.getTempo());
+
+            // Synthesizing and playing the music.
+            MusicSynthesizer musicSynthetizer = MultipleTrackSynthesizer.createFromScore(score);
+            musicSynthetizer.synthesize();
+            
+            if (line.hasOption("output")) {
+                musicSynthetizer.save(line.getOptionValue("output"));
+            }
+            
+            if (line.hasOption("play")) {
+                musicSynthetizer.play();                
+            }
         }
-
-        MusicScore score = new MusicScore(staffs, handler.getTempo());
-
-        // Synthesizing and playing the music.
-        MusicSynthesizer musicSynthetizer = MultipleTrackSynthesizer.createFromScore(score);
-        musicSynthetizer.synthesize();
-        musicSynthetizer.play();
+        catch (ParseException exp) {
+            // oops, something went wrong
+            System.err.println("Parsing failed.  Reason: " + exp.getMessage());
+        }
     }
 
 }
