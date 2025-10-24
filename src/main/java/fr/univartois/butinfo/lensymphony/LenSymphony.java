@@ -41,6 +41,7 @@ import org.apache.commons.cli.ParseException;
 import fr.univartois.butinfo.lensymphony.musicscore.MusicScore;
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.ConcreteNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.notes.TransposedNoteFactory;
 import fr.univartois.butinfo.lensymphony.staff.Instruments;
@@ -62,7 +63,7 @@ public final class LenSymphony {
     /**
      * The note factory used to create notes.
      */
-    private static AbstractNoteFactory noteFactory = new TransposedNoteFactory(0);
+    private static AbstractNoteFactory noteFactory = ConcreteNoteFactory.getInstance();
 
     /**
      * Disables instantiation.
@@ -95,7 +96,11 @@ public final class LenSymphony {
         Option voice = new Option("v", "voice", true, "allow to specify the instrument used to play a given voice");
         output.setArgName("id:instrument");
         options.addOption(voice);
-
+        
+        Option transposition = new Option("t", "transposition", true, "allow to specify the transposition of the score");
+        transposition.setArgName("int");
+        options.addOption(transposition);
+        
         return options;
     }
 
@@ -114,6 +119,11 @@ public final class LenSymphony {
             // parse the command line arguments
             CommandLine line = parser.parse(createOptions(), args);
 
+            // change the trasposition if the argument is given
+            if (line.hasOption("transposition")) {
+                noteFactory = new TransposedNoteFactory(Integer.parseInt(line.getOptionValue("transposition")));
+            }
+            
             // Creating the SAX parser.
             SAXParserFactory factory = SAXParserFactory.newInstance();
             SAXParser saxParser = factory.newSAXParser();
