@@ -395,6 +395,7 @@ class Example {
 class LenSymphony {
     - {static} noteFactory: AbstractNoteFactory
     - {static} noteSynthesizer: NoteSynthesizer
+    - {static} createOptions(): Options
     + {static} main(args: String[]): void
 }
 
@@ -435,8 +436,8 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Synthesis of the timpani sound                         | Strategy + Singleton        | Simon     |
 | Synthesis of the xylophone sound                       | Strategy + Singleton        | Evan      |
 | Definition of virtual instruments                      |                             | All       |
-| Synthesis of the ensemble piece sound                  |                             |           |
-| Command line management                                |                             |           |
+| Synthesis of the ensemble piece sound                  |                             | Simon     |
+| Command line management                                |                             | Simon     |
 
 ## Team
 
