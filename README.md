@@ -382,6 +382,30 @@ class XylophoneNoteSynthesizer implements NoteSynthesizer {
 
 }
 
+class TriangularSoundNote implements NoteSynthesizer {
+    - INSTANCE : TriangularSoundNote
+    
+    - TriangularSoundNote()
+    + {static} getInstance(): TriangularSoundNote
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+class SquareSoundNote implements NoteSynthesizer {
+    - INSTANCE : SquareSoundNote
+    
+    - SquareSoundNote()
+    + {static} getInstance(): SquareSoundNote
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
+class SawToothSoundNote implements NoteSynthesizer {
+    - INSTANCE : SawToothSoundNote
+    
+    - SawToothSoundNote()
+    + {static} getInstance(): SawToothSoundNote
+    + synthesize(Note note, int tempo, double volume): double[]
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
