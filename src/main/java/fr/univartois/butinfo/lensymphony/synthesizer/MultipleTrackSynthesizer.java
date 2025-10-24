@@ -56,7 +56,7 @@ public class MultipleTrackSynthesizer implements MusicSynthesizer {
         for (Staff staff : score) {
             NoteSynthesizer noteSynthesizer = staff.getInstrument().getSynthesizer();
             MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(score.getTempo(),
-                    staff, noteSynthesizer);
+                    staff, noteSynthesizer, staff.getInstrument().getVolume());
             multipleSynthesizer.add(musicSynthetizer);
         }
         return multipleSynthesizer;

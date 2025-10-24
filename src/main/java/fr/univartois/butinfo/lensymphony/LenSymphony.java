@@ -41,8 +41,8 @@ import org.apache.commons.cli.ParseException;
 import fr.univartois.butinfo.lensymphony.musicscore.MusicScore;
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
-import fr.univartois.butinfo.lensymphony.notes.ConcreteNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.notes.TransposedNoteFactory;
 import fr.univartois.butinfo.lensymphony.staff.Instruments;
 import fr.univartois.butinfo.lensymphony.staff.Staff;
 import fr.univartois.butinfo.lensymphony.synthesizer.MultipleTrackSynthesizer;
@@ -62,7 +62,7 @@ public final class LenSymphony {
     /**
      * The note factory used to create notes.
      */
-    private static AbstractNoteFactory noteFactory = ConcreteNoteFactory.getInstance();
+    private static AbstractNoteFactory noteFactory = new TransposedNoteFactory(0);
 
     /**
      * Disables instantiation.

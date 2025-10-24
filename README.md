@@ -361,6 +361,25 @@ class TimpaniNoteSynthesizer implements NoteSynthesizer {
 
 }
 
+class SnareNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: SnareNoteSynthesizer
+	
+	+ SnareNoteSynthesizer(a: double)
+	+ getInstance(): SnareNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+
+}
+
+class XylophoneNoteSynthesizer implements NoteSynthesizer {
+	- INSTANCE: XylophoneNoteSynthesizer
+    - {static} N: int
+	
+	+ XylophoneNoteSynthesizer()
+	+ getInstance(): XylophoneNoteSynthesizer
+	+ synthesize(Note note, int tempo, double volume): double[]
+
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -407,13 +426,13 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Application of a vibrato to the sound of a note        | Decorator                   | Timothee  |
 | Addition of random noise to the sound of a note        | Decorator                   | Evan      |
 | Creating a new instrument                              |                             | Adam      |
-| Synthesis of the bass drum sound                       | strategy + singleton        | Timothee  |
-| Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          | strategy + singleton        | Adam      |
+| Synthesis of the bass drum sound                       | Strategy + Singleton        | Timothee  |
+| Synthesis of the snare drum sound                      | Strategy + Singleton        | Evan      |
+| Synthesis of the cymbal sound                          | Strategy + Singleton        | Adam      |
 | Synthesis of the triangle sound                        | Strategy + Singleton        | Simon     |
 | Synthesis of the timpani sound                         | Strategy + Singleton        | Simon     |
-| Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |           |
+| Synthesis of the xylophone sound                       | Strategy + Singleton        | Evan      |
+| Definition of virtual instruments                      |                             | All       |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 

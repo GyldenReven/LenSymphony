@@ -265,7 +265,8 @@ public enum Instruments {
     /**
      * BASS_DRUM - The representation of a bass drum
      */
-    BASS_DRUM(BassDrumNoteSynthesizer.getInstance()),
+    BASS_DRUM(BassDrumNoteSynthesizer.getInstance(),
+            1),
     
     /**
      * BASS_DRUM - The representation of a bass drum
@@ -288,11 +289,26 @@ public enum Instruments {
     private final NoteSynthesizer synthesizer;
     
     /**
+     *  The volume level for an instrument
+     */
+    private double volume;
+    
+    /**
+     * Constructor for the instrument
+     * @param synthesizer - the synthesizer of the instrument
+     * @param volume : The volume level for an instrument
+     */
+    private Instruments(NoteSynthesizer synthesizer, double volume) {
+        this.synthesizer = synthesizer;
+        this.volume = volume;
+    }
+    
+    /**
      * Constructor for the instrument
      * @param synthesizer - the synthesizer of the instrument
      */
     private Instruments(NoteSynthesizer synthesizer) {
-        this.synthesizer = synthesizer;
+        this(synthesizer,0.2);
     }
     
     /**
@@ -300,5 +316,14 @@ public enum Instruments {
      */
     public NoteSynthesizer getSynthesizer() {
         return synthesizer;
+    }
+
+    /**
+     * Donne l'attribut volume de cette instance de Instruments.
+     *
+     * @return L'attribut volume de cette instance de Instruments.
+     */
+    public double getVolume() {
+        return volume;
     }
 }
