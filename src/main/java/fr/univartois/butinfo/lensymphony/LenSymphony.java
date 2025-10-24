@@ -31,6 +31,9 @@ import java.util.Map;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
+import org.apache.commons.cli.Option;
+import org.apache.commons.cli.Options;
+
 import fr.univartois.butinfo.lensymphony.musicscore.MusicScore;
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
@@ -65,6 +68,34 @@ public final class LenSymphony {
     }
 
     /**
+     * Create the options that will be used in the commandline
+     * 
+     * @return Options - the options that will be used in the commandline
+     */
+    private static Options createOptions() {
+        // create Options object
+        Options options = new Options();
+
+        Option input = new Option("i", "input", true, "allow to specify the input file");
+        input.setArgName("file");
+        input.setOptionalArg(false);
+        options.addOption(input);
+
+        Option output = new Option("o", "output", true, "allow to specify an output file (optional)");
+        output.setArgName("file");
+        options.addOption(output);
+        
+        Option play = new Option("p", "play", false, "allow to play the file in real time");
+        options.addOption(play);
+        
+        Option voice = new Option("v", "voice", true, "allow to specify the instrument used to play a given voice");
+        output.setArgName("id:instrument");
+        options.addOption(voice);
+
+        return options;
+    }
+
+    /**
      * The main method of the application.
      *
      * @param args The command line arguments, which must contain exactly the path to the
@@ -87,29 +118,26 @@ public final class LenSymphony {
         saxParser.parse(new File(args[0]), handler);
 
         // Creating a musical score from the parsed data.
-        
+
         Map<String, List<Note>> parts = handler.getParts();
-        List<Staff> staffs = new ArrayList<>(); 
+        List<Staff> staffs = new ArrayList<>();
         int i = 0;
         for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
             List<Note> notes = entry.getValue();
-            if(i%6 <= 1) {
+            if (i % 6 <= 1) {
                 staffs.add(new Staff(notes, Instruments.XYLOPHONE));
-            }
-            else if (i%6 == 2) {
+            } else if (i % 6 == 2) {
                 staffs.add(new Staff(notes, Instruments.TRIANGLE));
-            }
-            else if (i%6 == 3) {
+            } else if (i % 6 == 3) {
                 staffs.add(new Staff(notes, Instruments.SNARE));
-            }
-            else if (i%6 == 4) {
+            } else if (i % 6 == 4) {
                 staffs.add(new Staff(notes, Instruments.BASS_DRUM));
             } else {
                 staffs.add(new Staff(notes, Instruments.CYMBAL));
             }
-            i++;   
+            i++;
         }
-        
+
         MusicScore score = new MusicScore(staffs, handler.getTempo());
 
         // Synthesizing and playing the music.
