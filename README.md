@@ -406,6 +406,21 @@ class SawToothSoundNote implements NoteSynthesizer {
     + synthesize(Note note, int tempo, double volume): double[]
 }
 
+class TransposedNoteFactory implements AbstractNoteFactory {
+    - transposition: int
+
+    + TransposedNoteFactory(int transposition)
+    - transpose(NotePitch originalPitch): NotePitch
+    + createRest(NoteValue value): Note
+    + createNote(NotePitch pitch, NoteValue value): Note
+    + createDottedNote(Note note): Note
+    + createFermataOn(Note note): Note
+    + createTiedNotes(List<Note> notes): Note
+}
+
+TransposedNoteFactory --> NotePitch
+TransposedNoteFactory --> Note
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
